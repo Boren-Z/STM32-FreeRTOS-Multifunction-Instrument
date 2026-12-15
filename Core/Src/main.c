@@ -23,7 +23,7 @@
 /* USER CODE BEGIN Includes */
 #include "FreeRTOS.h"
 #include "task.h"
-#include "key_task.h"
+#include "Key_task.h"
 #include <string.h>
 /* USER CODE END Includes */
 

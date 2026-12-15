@@ -3,8 +3,8 @@
 #include <string.h>
 #include "FreeRTOS.h"
 #include "task.h"
-#include "key_task.h"
-#include "key.h"
+#include "Key_task.h"
+#include "Key.h"
 #include "Key1.h"
 #include "Key2.h"
 #include "Key3.h"

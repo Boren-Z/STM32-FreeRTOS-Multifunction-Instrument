@@ -1,5 +1,5 @@
 #include <string.h>
-#include "key.h"
+#include "Key.h"
 
 static KeyHandle_TypeDef key3Handle;
 
