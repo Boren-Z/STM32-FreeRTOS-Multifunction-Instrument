@@ -32,6 +32,13 @@ target_sources(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/FreeRTOS/Src/tasks.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/FreeRTOS/Src/timers.c"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task/key_task.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Key.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key1.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key2.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key3.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key4.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key_UP.c"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys/Key_DOWN.c"
 )
 
 configure_file("${CMAKE_CURRENT_SOURCE_DIR}/STM32F103RCTX_FLASH.ld" "${CMAKE_CURRENT_BINARY_DIR}" COPYONLY)
