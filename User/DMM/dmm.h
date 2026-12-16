@@ -24,4 +24,5 @@ void DMM_Init(void);
 DMM_Data_t DMM_GetData(void);
 
 
+DMM_Data_t DMM_GetDataFromISR(void);
 #endif // DMM_H

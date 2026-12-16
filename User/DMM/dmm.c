@@ -222,3 +222,20 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* hadc)
 }
 
 
+
+
+
+DMM_Data_t DMM_GetDataFromISR(void)
+{
+    {
+    // 先清零：如果邮箱为空，xQueuePeek 不会修改 data，返回的就是这里的默认值
+    DMM_Data_t data = {0};
+
+    // Peek（偷看）：读取邮箱中的数据，但不把它取出来，数据仍然留在邮箱里
+    // 第3个参数是等待时间：0表示不等待，邮箱为空就立即返回
+    xQueuePeekFromISR(xMailboxForDMM, &data);// 完全不需要等待，只看一眼。
+
+    return data;
+}
+}
+

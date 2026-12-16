@@ -2,7 +2,7 @@
 #include "scale_panel.h"
 #include "vernier_panel.h"
 #include "dmm.h"
-
+#include "waveform_capture.h"
 
 void Waveform_Panel_Repaint(void)
 {
@@ -15,6 +15,9 @@ void Waveform_Panel_Repaint(void)
     WaveformParamInit.XScale = Get_X_Scale();
     WaveformParamInit.YScale = Get_Y_Scale();
     WaveformParamInit.Trigger = DMM_GetData().Vtrigger;
+    WaveformParamInit.Waveform = Waveform_Capture_GetWaveform();
+    WaveformParamInit.WaveLength = Waveform_Capture_GetWaveformLength();
+    WaveformParamInit.SampleRate = 128000;
 
     lcd_draw_waveform(&WaveformParamInit);
 

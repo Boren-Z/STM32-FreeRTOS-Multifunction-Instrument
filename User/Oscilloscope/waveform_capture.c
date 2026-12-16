@@ -1,17 +1,18 @@
+#include "FreeRTOS.h"
+#include "event_groups.h"
+#include "lcd_task.h"
 #include "main.h"
-#include "stm32f103xe.h"
-#include "stm32f1xx_hal_adc.h"
-#include "stm32f1xx_hal_cortex.h"
-#include "stm32f1xx_hal_gpio.h"
-#include "stm32f1xx_hal_tim.h"
-#include "stm32f1xx_it.h"
-#include <stdint.h>
+#include "dmm.h"
+
+
+extern EventGroupHandle_t xEventGroupForLCD;
 
 extern TIM_HandleTypeDef htim3;
 extern ADC_HandleTypeDef hadc1;
 
 static uint16_t rawData[1024];
 
+static float waveform[1024];//换算之后的电压值，数据类型浮点
  
 void Waveform_Capture_Init(void)
 {
@@ -32,10 +33,43 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance == ADC1) 
     {
-        __HAL_GPIO_EXTI_CLEAR_FLAG(OSC_TriggerADC_Pin);//清除旧的标志为
+        float Vdda = DMM_GetDataFromISR().Vdda;
+
+        for (int i = 0; i<1024; i++) 
+        {   
+
+            waveform[i] = rawData[i]/ 4095.0f * Vdda * 2.0f - 2.5f;
+        
+        }
+        
+        BaseType_t xHigherPriorityTaskWoken = pdFALSE;
+
+
+        xEventGroupSetBitsFromISR(xEventGroupForLCD, WAVEFORM_PANEL_RAPAINT_BIT, &xHigherPriorityTaskWoken);
+
+        portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
+
+
+
+        __HAL_GPIO_EXTI_CLEAR_FLAG(OSC_TriggerADC_Pin);         //清除旧的标志为
 
         HAL_NVIC_ClearPendingIRQ(OSC_TriggerADC_EXTI_IRQn);//清除EXTI3中断标志位
-    }
 
-    HAL_NVIC_EnableIRQ(OSC_TriggerADC_Pin);//中断恢复
+        HAL_NVIC_EnableIRQ(OSC_TriggerADC_EXTI_IRQn);      //曾经的隐秘bug，导致波形只触发一次
+    }
+           //中断恢复
 }
+
+
+
+float *Waveform_Capture_GetWaveform(void)
+{
+    return waveform;
+}
+
+int Waveform_Capture_GetWaveformLength(void)
+{
+    return 1024;
+}
+
+
