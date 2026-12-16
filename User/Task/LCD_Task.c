@@ -1,11 +1,35 @@
 
 #include "main.h"
 #include "FreeRTOS.h"
+#include "portmacro.h"
+#include "projdefs.h"
+#include "semphr.h"
+#include "stm32f103xe.h"
+#include "stm32f1xx_hal_spi.h"
 #include "task.h"
 #include "image_a.h"
 #include "image_b.h"
 
+/**
+ * @note  关于函数 static 与否的判断原则:
+ *        决定一个函数是否应该是 static 的，唯一标准是——
+ *        "这个函数有没有被本文件（.c）之外的代码，通过函数名直接调用？"
+ *        而不是"这个函数属于初始化/循环扫描/任务协调等哪一类功能"。
+ *
+ *        在当前驱动层(Driver) - 实例层(InstanceN) - 任务层(XxxTask)
+ *        这套三层架构中，跨文件调用通常发生在：
+ *          1. 驱动层 ←→ 实例层（如 Buzzer_Init 被 Buzzer1_Init 调用）
+ *          2. 实例层 ←→ 任务层（如 Buzzer1_Init/Scan 被 vBuzzer_Task 调用）
+ *          3. 实例层 ←→ 另一实例树的实例层（横向协作，如 Key1Callback
+ *             调用 Buzzer1_Trigger，两个本不相关的模块直接互相协作）
+ *        以上几类关系中，被调用的那一方需要去掉 static；
+ *        但即使某个函数在语义/功能上"跟任务协调有关"（如 Key1Callback内部触发了蜂鸣器），
+ *        只要它本身从未被外部文件点名调用、只在本
+ *        文件内以函数指针形式被间接执行（如通过 KeyCallback 字段），
+ *        它依然应该保持 static——调用的方向，而不是功能类别，才是判断依据。
+ */
 
+static SemaphoreHandle_t xSmphrForDMA;
 
 static void BackLightControl(uint8_t on);
 static void Reset(void);
@@ -25,9 +49,22 @@ static void ShowImage2(void);
 */
 void LCDTask_Init(void)
 {
+    xSmphrForDMA = xSemaphoreCreateBinary();
     // 对于LCD屏幕实例的初始化
     BackLightControl(1);
     Reset();
+
+}
+
+/**
+ * @brief  ST7789VI型号LCD屏幕任务函数
+ * @param  pvParameters 空指针以供外部传入参数
+ * @retval None
+*/
+void vLCDTask(void *pvParameters)
+{
+    //LCDTask_Init();
+
     // 创建一个数组，可装下10个字节（uint8为一个字节）
     uint8_t dataToSend[10];
     // 发送指令退出睡眠
@@ -41,17 +78,8 @@ void LCDTask_Init(void)
     SendData(dataToSend, 1);
     // 开启屏幕显示
     SendCmd(0x29);
-}
 
 
-/**
- * @brief  ST7789VI型号LCD屏幕任务函数
- * @param  pvParameters 空指针以供外部传入参数
- * @retval None
-*/
-void vLCDTask(void *pvParameters)
-{
-    LCDTask_Init();
     for (; ; ) 
     {
         ShowImage1();
@@ -61,11 +89,6 @@ void vLCDTask(void *pvParameters)
     }
     vTaskDelete(NULL);
 }
-
-
-
-
-
 
 /**
  * @brief  控制ST7789VI型号LCD屏幕背光
@@ -87,7 +110,7 @@ static void Reset(void)
     // 1.放置低电平持续1ms
     HAL_GPIO_WritePin(LCD_RST_GPIO_Port, LCD_RST_Pin, GPIO_PIN_RESET);
     HAL_Delay(1);
-    // 2.放置低电平持续5ms
+    // 2.放置高电平持续5ms
     HAL_GPIO_WritePin(LCD_RST_GPIO_Port, LCD_RST_Pin, GPIO_PIN_SET);
     HAL_Delay(5);
 }
@@ -124,12 +147,39 @@ static void SendData(uint8_t *pData, uint16_t Size)
     HAL_GPIO_WritePin(LCD_Receive_Send_GPIO_Port, LCD_Receive_Send_Pin, GPIO_PIN_SET);
     // NSS = 0 为使能片选（选中LCD屏幕为从机，slave select）
     HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_RESET);
-    // SPI 发送信号 Data
-    HAL_SPI_Transmit(&hspi1, pData, Size, HAL_MAX_DELAY);
+    // // SPI 发送信号 Data (使用轮询标志位，如果图片过大或SPI波特率很低，则会阻塞其他任务，旧设计)
+    // HAL_SPI_Transmit(&hspi1, pData, Size, HAL_MAX_DELAY);
+
+    // 新设计：通过DMA发送数据
+    HAL_SPI_Transmit_DMA(&hspi1, pData, Size);
+
+    
+    // 取信号，等待数据发送完成
+    xSemaphoreTake(xSmphrForDMA, portMAX_DELAY);
+
+
     // NSS = 1 取消片选（发送结束）
     HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_SET);
 
 }
+
+
+void HAL_SPI_TxCpltCallback(SPI_HandleTypeDef *hspi)
+{
+    if (hspi->Instance == SPI1)
+    {
+        BaseType_t xHigherPirorityTaskWoken = pdFALSE;
+
+        xSemaphoreGiveFromISR(xSmphrForDMA, &xHigherPirorityTaskWoken);
+
+        portYIELD_FROM_ISR(xHigherPirorityTaskWoken);
+    
+    }
+}
+
+
+
+
 
 /**
  * @brief 在成功实现一个实验，比如显示图像之后，可以就地将初始化中涉及到具体配置的部分（指令+参数）封装为具体的函数以供使用
