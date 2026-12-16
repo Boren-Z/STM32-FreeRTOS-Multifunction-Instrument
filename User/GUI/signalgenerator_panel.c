@@ -6,27 +6,10 @@
 #include <sys/_intsup.h>
 #include "signalgenerator_panel.h"
 
-typedef enum
-{
-    CURSOR_NONE = -1,   // 无选中
-    CURSOR_SHAPE = 0,   // 波形参数
-    CURSOR_FREQ = 1,    // 频率参数
-    CURSOR_COUNT        // 参数个数
-} CursorPos_t;
 
-typedef enum
-{
-    SHAPE_OFF = 0,
-    SHAPE_SIN,
-    SHAPE_TRI,
-    SHAPE_SQR,
-    SHAPE_COUNT         
-} Shape_t;
+static Cursor_SG_Pos_t position = CURSOR_SHAPE;     // 光标位置
 
-
-static CursorPos_t position = CURSOR_SHAPE;     // 光标位置
-
-static Shape_t shape = SHAPE_SIN;
+static SG_Shape_t shape = SHAPE_SIN;
 
 static float freq = 1.0e3f; //频率
 
@@ -49,8 +32,8 @@ void SignalGeneratorPanel_Repaint(void)
 
     // 2* 绘制标题文字
     lcd_set_pen(0x000000);          //画笔颜色
-    lcd_set_cursor(260, 197);       //字迹坐标
-    lcd_print_string("gen");
+    lcd_set_cursor(270, 197);       //字迹坐标
+    lcd_print_string("SIGNAL");
 
     // 3* 绘制数字面板背景
     lcd_set_brush(0xcccccc);
@@ -58,7 +41,7 @@ void SignalGeneratorPanel_Repaint(void)
     lcd_fill_rect(60, 35);
 
     // 4* 绘制第一个参数
-    if (position == CURSOR_SHAPE) 
+    if (position == CURSOR_SHAPE) //光标绘制
     {
         lcd_set_brush(0x00ffff);
         lcd_set_cursor(262, 202);
@@ -69,7 +52,7 @@ void SignalGeneratorPanel_Repaint(void)
         lcd_set_brush(0xcccccc);
     }
     // 参数具体值
-    lcd_set_cursor(262, 212);
+    lcd_set_cursor(280, 212);
     lcd_set_pen(0x000000);
 
     lcd_print_string(shapeName[shape]);

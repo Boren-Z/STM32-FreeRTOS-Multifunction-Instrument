@@ -36,6 +36,8 @@ add_executable(${PROJECT_NAME}
   User/GUI/pwr_label.c
   User/GUI/signalgenerator_panel.c
   User/GUI/signalgenerator_panel.h
+  User/GUI/run_type_panel.h
+  User/GUI/run_type_panel.c
   )
 
 # Include additional CMake files for flags, components, and files

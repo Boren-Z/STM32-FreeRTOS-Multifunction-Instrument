@@ -2,6 +2,7 @@
 #include "Key.h"
 #include "buzzer_task.h"
 #include "signalgenerator_panel.h"
+#include "run_type_panel.h"
 
 
 static KeyHandle_TypeDef key2Handle;
@@ -35,7 +36,7 @@ static void Key2Callback(void)
 // 	strlen("KEY2 Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
 
     BuzzerTask_Trigger();
-
+    Run_Type_Panel_Deselect();
     SignalGeneratorPanel_Deselect();
 }
 

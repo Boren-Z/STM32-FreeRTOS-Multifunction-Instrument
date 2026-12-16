@@ -10,6 +10,7 @@
 #include "event_groups.h"
 #include "lcd_task.h"
 #include "signalgenerator_panel.h"
+#include "run_type_panel.h"
 
 
 static SemaphoreHandle_t xSemaphrForDMA;
@@ -60,6 +61,11 @@ void vLCD_Task(void *pvParameters)
 		if (bits & SigGen_LABEL_RAPAINT_BIT) 
 		{
 			SignalGeneratorPanel_Repaint();
+		}
+
+		if (bits & RUNTYPE_LABEL_RAPAINT_BIT) 
+		{
+			Run_Type_Panel_Repaint();
 		}
 
 
