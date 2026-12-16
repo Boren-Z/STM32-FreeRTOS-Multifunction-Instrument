@@ -1,0 +1,18 @@
+#include "lcd.h"
+#include "scale_panel.h"
+#include "vernier_panel.h"
+
+void Waveform_Panel_Repaint(void)
+{
+    WaveformParamTypeDef WaveformParamInit = {0};
+
+    WaveformParamInit.CursorX1Pct = Get_X1_Vernier();
+    WaveformParamInit.CursorX2Pct = Get_X2_Vernier();
+    WaveformParamInit.CursorY1Pct = Get_Y1_Vernier();
+    WaveformParamInit.CursorY2Pct = Get_Y2_Vernier();
+    WaveformParamInit.XScale = Get_X_Scale();
+    WaveformParamInit.YScale = Get_Y_Scale();
+
+    lcd_draw_waveform(&WaveformParamInit);
+
+}

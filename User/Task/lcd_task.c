@@ -14,6 +14,7 @@
 #include "scale_panel.h"
 #include "scale_label.h"
 #include "vernier_panel.h"
+#include "waveform_panel.h"
 
 static SemaphoreHandle_t xSemaphrForDMA;
 EventGroupHandle_t xEventGroupForLCD;		// 需要被外部调用
@@ -82,6 +83,10 @@ void vLCD_Task(void *pvParameters)
 		if (bits & VERNIER_PANEL_RAPAINT_BIT) //如果bit位从0变1,重绘缩放面板
 		{
 			Vernier_Panel_Repaint();
+		}
+		if (bits & WAVEFORM_PANEL_RAPAINT_BIT) //如果bit位从0变1,重绘缩放面板
+		{
+			Waveform_Panel_Repaint();
 		}
 	}
 

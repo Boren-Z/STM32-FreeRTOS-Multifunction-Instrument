@@ -108,10 +108,7 @@ void Vernier_Panel_Repaint(void)
     lcd_set_cursor(293, 171);
     lcd_set_pen(0x000000);
     lcd_print_string("Y2");
-
 }
-
-
 
 void Vernier_Panel_Select(void)
 {
@@ -166,6 +163,23 @@ void Vernier_Panel_Adjust(int Direction)
         if (vernier_Y2_position < -100) vernier_Y2_position=-100;
         if (vernier_Y2_position > 100) vernier_Y2_position=100;
     }
-    
 
+    xEventGroupSetBits(xEventGroupForLCD, VERNIER_PANEL_RAPAINT_BIT | WAVEFORM_PANEL_RAPAINT_BIT);
+}
+
+int Get_X1_Vernier(void)
+{
+    return vernier_X1_position;
+}
+int Get_X2_Vernier(void)
+{
+    return vernier_X2_position;
+}
+int Get_Y1_Vernier(void)
+{
+    return vernier_Y1_position;
+}
+int Get_Y2_Vernier(void)
+{
+    return vernier_Y2_position;
 }

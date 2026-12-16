@@ -10,4 +10,11 @@ void Vernier_Panel_Deselect(void);
 
 void Vernier_Panel_Adjust(int Direction);
 
+
+int Get_X1_Vernier(void);
+int Get_X2_Vernier(void);
+int Get_Y1_Vernier(void);
+int Get_Y2_Vernier(void);
+
+
 #endif
