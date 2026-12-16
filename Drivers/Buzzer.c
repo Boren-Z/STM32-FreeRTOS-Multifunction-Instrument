@@ -3,8 +3,14 @@
 #include "Buzzer.h"
 #include "semphr.h"
 
+/*
+    Driver layer for buzzer, for future multi-instances.
+    By concluding the unamious beahaviour from one catagory item by pointer, then instense concrete individual to realize it.
+*/
 
- void Buzzer_Init(BuzzerHandle_TypeDef* buzzerHandle)
+
+
+void Buzzer_Init(BuzzerHandle_TypeDef* buzzerHandle)
  {
     HAL_GPIO_WritePin(buzzerHandle->GPIO_Port,buzzerHandle->GPIO_Pin,GPIO_PIN_RESET);
  }

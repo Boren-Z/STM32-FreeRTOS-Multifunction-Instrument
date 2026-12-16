@@ -25,7 +25,7 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "key_task.h"
-#include "buzzer_task.h"
+#include "Buzzer_Task.h"
 #include "semphr.h"
 
 /* USER CODE END Includes */

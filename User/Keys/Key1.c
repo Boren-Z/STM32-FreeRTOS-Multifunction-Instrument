@@ -1,5 +1,5 @@
 #include <string.h>
-#include "key.h"
+#include "Key.h"
 #include "Buzzer_Task.h"
 #include "Buzzer1.h"
 #include "semphr.h"
