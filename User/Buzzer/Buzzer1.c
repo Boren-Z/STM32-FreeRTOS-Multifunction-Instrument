@@ -11,8 +11,6 @@ void Buzzer1_Init(void)
     Buzzer_Init(&buzzer1Handle);
 }
 
-
-
 void Buzzer1_On(void) 
 {
     Buzzer_On(&buzzer1Handle);

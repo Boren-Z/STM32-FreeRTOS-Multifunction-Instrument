@@ -1,10 +1,3 @@
-/*
- * lcd.h
- *
- *  Created on: Nov 21, 2025
- *      Author: liuyu
- */
-
 #ifndef INC_LCD_H_
 #define INC_LCD_H_
 

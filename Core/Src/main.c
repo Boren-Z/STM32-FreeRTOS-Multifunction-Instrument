@@ -26,6 +26,7 @@
 #include "key_task.h"
 #include "buzzer_task.h"
 #include "lcd_task.h"
+#include "dmm.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -114,6 +115,7 @@ int main(void)
   /* USER CODE BEGIN 2 */
   LCDTask_Init();
   BuzzerTask_Init();
+  DMM_Init();
 
   xTaskCreate(vKey_Task   , "KEY"   , 128 , NULL, 3, NULL);
   xTaskCreate(vBuzzer_Task, "BUZZER", 128  , NULL, 1, NULL);
