@@ -639,7 +639,9 @@
 #define INCLUDE_uxTaskGetStackHighWaterMark    0
 #define INCLUDE_xTaskGetIdleTaskHandle         0
 #define INCLUDE_eTaskGetState                  0
-#define INCLUDE_xEventGroupSetBitFromISR       1  //更改，中断版本事件组通过它投递给命令队列
+// Change and interrupt version event groups are delivered to the command queue through this mechanism.
+#define INCLUDE_xEventGroupSetBitFromISR       1  
+
 #define INCLUDE_xTimerPendFunctionCall         1
 #define INCLUDE_xTaskAbortDelay                0
 #define INCLUDE_xTaskGetHandle                 0

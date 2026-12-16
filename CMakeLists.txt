@@ -50,6 +50,8 @@ add_executable(${PROJECT_NAME}
   User/GUI/vernier_label.c
   User/Oscilloscope/waveform_capture.c
   User/Oscilloscope/waveform_capture.h
+  User/Signal_Generator/waveform_generator.h
+  User/Signal_Generator/waveform_generator.c
   )
 
 # Include additional CMake files for flags, components, and files
@@ -83,6 +85,9 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/User/DMM"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/GUI"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Oscilloscope"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Signal_Generator"
+
+
     )
 
 # Compiler options

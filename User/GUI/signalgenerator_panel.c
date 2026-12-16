@@ -5,7 +5,7 @@
 #include <stddef.h>
 #include <sys/_intsup.h>
 #include "signalgenerator_panel.h"
-
+#include "waveform_generator.h"
 
 
 typedef enum
@@ -131,6 +131,8 @@ void SignalGeneratorPanel_Adjust(int Direction)
     if (position == CURSOR_SHAPE)               //选中波形项
     {
         shape = (shape - Direction + 4) %4;
+
+        Waveform_Generator_Reload(shape, freq);
     }
 
     else if (position == CURSOR_FREQ)           //选中频率项
@@ -152,6 +154,10 @@ void SignalGeneratorPanel_Adjust(int Direction)
 
         i = (i + Direction + (int)len) % (int)len; //实现循环切换
         freq = FrequencyList[i];                   //设置频率值为下一个频率点
+
+
+        Waveform_Generator_Reload(shape, freq);
+
     }
     // 由于信号发生器面板变化，时间组发生相应改变
     xEventGroupSetBits(xEventGroupForLCD, SIGGEN_PANEL_RAPAINT_BIT);

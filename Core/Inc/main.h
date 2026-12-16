@@ -72,8 +72,6 @@ void Error_Handler(void);
 #define OSC_TriggerADC_Pin GPIO_PIN_3
 #define OSC_TriggerADC_GPIO_Port GPIOA
 #define OSC_TriggerADC_EXTI_IRQn EXTI3_IRQn
-#define Square_Pin GPIO_PIN_4
-#define Square_GPIO_Port GPIOA
 #define Voltage_50V_Pin GPIO_PIN_12
 #define Voltage_50V_GPIO_Port GPIOB
 #define Voltage_10V_Pin GPIO_PIN_13
