@@ -21,10 +21,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
+#include <string.h>
 #include "FreeRTOS.h"
 #include "task.h"
-#include "Key_task.h"
-#include <string.h>
+#include "key_task.h"
+#include "buzzer_task.h"
+#include "semphr.h"
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -78,8 +81,6 @@ int main(void)
   /* Reset of all peripherals, Initializes the Flash interface and the Systick. */
   HAL_Init();
 
-  
-
   /* USER CODE BEGIN Init */
 
   /* USER CODE END Init */
@@ -96,19 +97,12 @@ int main(void)
   MX_USART1_UART_Init();
   /* USER CODE BEGIN 2 */
 
-  HAL_UART_Transmit(&huart1, (const uint8_t *)"Main Started.\n", strlen("Main Started.\n"), HAL_MAX_DELAY);
 
-  // xTaskCreate(KeyTask, "KEY", 128, NULL, 3, NULL);  // 创建按键任务
+  xTaskCreate(vKeyTask, "KEY", 128, NULL, 3, NULL);
   
+  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 2, NULL);
 
-  BaseType_t result = xTaskCreate(KeyTask, "KEY", 128, NULL, 3, NULL);
-  if (result != pdPASS)
-  {
-    HAL_UART_Transmit(&huart1, (const uint8_t *)"Task Create Failed.\n", strlen("Task Create Failed.\n"), HAL_MAX_DELAY);
-  }
-
-
-  vTaskStartScheduler();                                                                          // 启动任务调度器，开始执行任务
+  vTaskStartScheduler();
 
   /* USER CODE END 2 */
 
@@ -213,7 +207,7 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOA_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, LED3_Pin|LED1_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, LED3_Pin|LED1_Pin|Buzzer_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : KEY_UP_Pin KEY_DOWN_Pin KEY3_Pin KEY4_Pin
                            KEY1_Pin */
@@ -223,8 +217,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LED3_Pin LED1_Pin */
-  GPIO_InitStruct.Pin = LED3_Pin|LED1_Pin;
+  /*Configure GPIO pins : LED3_Pin LED1_Pin Buzzer_Pin */
+  GPIO_InitStruct.Pin = LED3_Pin|LED1_Pin|Buzzer_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;

@@ -6,7 +6,7 @@
  * @param  pvParameters: 任务参数（未使用，如果需要传入参数，则以地址传入）
  * @retval None
  */
-void KeyTask(void *pvParameters);
+void vKeyTask(void *pvParameters);
 
 
 #endif /* TASK_KEY_TASK_H_ */

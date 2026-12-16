@@ -69,11 +69,12 @@ void Error_Handler(void);
 #define LED3_GPIO_Port GPIOC
 #define LED1_Pin GPIO_PIN_3
 #define LED1_GPIO_Port GPIOC
+#define Buzzer_Pin GPIO_PIN_8
+#define Buzzer_GPIO_Port GPIOC
 #define KEY1_Pin GPIO_PIN_9
 #define KEY1_GPIO_Port GPIOC
 #define KEY2_Pin GPIO_PIN_8
-#define KEY2_GPIO_Port GPIOA 
-
+#define KEY2_GPIO_Port GPIOA
 
 /* USER CODE BEGIN Private defines */
 

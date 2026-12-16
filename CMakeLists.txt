@@ -37,6 +37,12 @@ add_executable(${PROJECT_NAME}
   User/Keys/Key_Up.h
   User/Keys/Key_Down.c
   User/Keys/Key_Up.c
+  User/Task/Buzzer_Task.c
+  User/Task/Buzzer_Task.h
+  Drivers/Buzzer.h
+  Drivers/Buzzer.c
+  User/Buzzer/Buzzer1.h
+  User/Buzzer/Buzzer1.c
   )
 
 # Include additional CMake files for flags, components, and files
@@ -55,6 +61,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/Drivers"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Buzzer"
 
 )
 
