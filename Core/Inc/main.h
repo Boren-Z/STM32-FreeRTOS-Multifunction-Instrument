@@ -69,6 +69,9 @@ void Error_Handler(void);
 #define LED3_GPIO_Port GPIOC
 #define LED1_Pin GPIO_PIN_3
 #define LED1_GPIO_Port GPIOC
+#define OSC_TriggerADC_Pin GPIO_PIN_3
+#define OSC_TriggerADC_GPIO_Port GPIOA
+#define OSC_TriggerADC_EXTI_IRQn EXTI3_IRQn
 #define Voltage_50V_Pin GPIO_PIN_12
 #define Voltage_50V_GPIO_Port GPIOB
 #define Voltage_10V_Pin GPIO_PIN_13

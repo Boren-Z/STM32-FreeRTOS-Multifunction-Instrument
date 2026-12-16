@@ -48,6 +48,8 @@ add_executable(${PROJECT_NAME}
   User/GUI/waveform_panel.c
   User/GUI/vernier_label.h
   User/GUI/vernier_label.c
+  User/Oscilloscope/waveform_capture.c
+  User/Oscilloscope/waveform_capture.h
   )
 
 # Include additional CMake files for flags, components, and files
@@ -80,7 +82,8 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/User/LCD"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/DMM"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/GUI"
-)
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Oscilloscope"
+    )
 
 # Compiler options
 target_compile_options(${PROJECT_NAME} PRIVATE
