@@ -10,7 +10,9 @@ typedef struct {
     */
     uint8_t Range;
 
-    float Value; //measure value
+    float Value; //测量值
+
+    float Vdda; //供电电压
 } DMM_Data_t;
 
 void DMM_Init(void);

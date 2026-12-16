@@ -183,11 +183,14 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* hadc)
         // 读取注入组第1个通道的转换结果（JDR1寄存器），12位ADC，范围 0~4095
         // 电压 = 读数 / 4095 × 参考电压3.3V
         // 4095.0f 带 f 后缀：按 float 计算，避免整数除法把结果截断成0
-        float V_ADC = HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_1) / 4095.0f * 3.3f;
+        
+        float Vdda = 4095.0f / HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_2) * 1.20f;
+        
+        float V_DMM = HAL_ADCEx_InjectedGetValue(hadc, ADC_INJECTED_RANK_1) / 4095.0f * Vdda;
         // 把原始数据直接覆写入邮箱
         data.Range = DMM_GetRange(); // 50 V 电压档
-        data.Value = DMM_GetValue(data.Range, V_ADC); //
-
+        data.Value = DMM_GetValue(data.Range, V_DMM); //
+        data.Vdda  = Vdda;
         // 覆写邮箱：不管邮箱里有没有旧数据，都直接用新数据覆盖，永远不会失败
         // 第3个参数传地址：如果写入唤醒了更高优先级的任务，API会把回执单改成 pdTRUE
         xQueueOverwriteFromISR(xMailboxForDMM, &data, &xHigherPriorityTaskWoken);
