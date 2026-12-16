@@ -1,12 +1,15 @@
-/*
- * lcd_task.h
- *
- *  Created on: Aug 7, 2026
- *      Author: liuyu
- */
-
 #ifndef TASK_LCD_TASK_H_
 #define TASK_LCD_TASK_H_
+
+#include "event_groups.h"
+
+#define DMM_LABEL_RAPAINT_BIT ((EventBits_t)(0x01 << 0))
+
+#define PWR_LABEL_RAPAINT_BIT ((EventBits_t)(0x01 << 1))
+
+
+
+#define ALL_LABELS_RAPAINT_BITS_READY (DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT)
 
 void LCDTask_Init(void);
 void vLCD_Task(void *pvParameters);

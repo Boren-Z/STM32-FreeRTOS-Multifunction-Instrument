@@ -24,11 +24,14 @@
 #include "stm32f1xx_hal_tim.h"
 #include "task.h"
 #include "queue.h"
+#include "lcd_task.h"
+#include "event_groups.h"
 #include "dmm.h"
 #include "main.h"
 #include <stdint.h>
 #include <string.h>
 #include <stdio.h>
+
 
 // 邮箱句柄：长度为1的队列，在中断里写入（生产者），在LCD任务里读取（消费者）
 // static：只在本文件内可见，外部只能通过 DMM_GetData() 访问，避免被别的文件误改
@@ -198,6 +201,11 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* hadc)
         // 覆写邮箱：不管邮箱里有没有旧数据，都直接用新数据覆盖，永远不会失败
         // 第3个参数传地址：如果写入唤醒了更高优先级的任务，API会把回执单改成 pdTRUE
         xQueueOverwriteFromISR(xMailboxForDMM, &data, &xHigherPriorityTaskWoken);
+
+        extern EventGroupHandle_t xEventGroupForLCD;
+
+        xEventGroupSetBitsFromISR(xEventGroupForLCD, DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT,&xHigherPriorityTaskWoken);
+
 
         // 根据回执单决定是否切换任务：
         //   pdTRUE  → 挂起PendSV中断，本中断退出后立即切换到被唤醒的高优先级任务

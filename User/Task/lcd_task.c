@@ -1,21 +1,25 @@
 #include "main.h"
 #include "FreeRTOS.h"
+#include "portmacro.h"
+#include "projdefs.h"
 #include "task.h"
 #include "semphr.h"
 #include "lcd.h"
 #include "dmm_label.h"
 #include "pwr_label.h"
-
+#include "event_groups.h"
+#include "lcd_task.h"
 
 
 
 static SemaphoreHandle_t xSemaphrForDMA;
+EventGroupHandle_t xEventGroupForLCD;		// 需要被外部调用
+
 
 static void BacklightControl(uint8_t on);
 static void Reset(void);
 static void SendCommand(uint8_t Cmd);
 static void SendData(uint8_t *pData, uint16_t Size);
-
 
 void LCDTask_Init(void)
 {
@@ -29,40 +33,60 @@ void LCDTask_Init(void)
 
 	lcd_init(&LCD_InitStruct);
 
+	xEventGroupForLCD = xEventGroupCreate();		// 创建按需重绘界面事件组
 }
 
 // @作用：LCD任务的任务代码
 void vLCD_Task(void *pvParameters)
 {
 	lcd_clear();
-	// #1. 绘制粉色背景
 
+	/*新设计：按需重绘*/
+
+	for (; ; ) 
+	{	/*使用时间组等待比特位的特性，存在一个元素内的项目准备好了就启动*/
+		EventBits_t bits = xEventGroupWaitBits(xEventGroupForLCD, ALL_LABELS_RAPAINT_BITS_READY, pdTRUE, pdFALSE, portMAX_DELAY);
+
+		if (bits & DMM_LABEL_RAPAINT_BIT) 
+		{
+			DMMLabel_Repaint();
+		}
+		if (bits & PWR_LABEL_RAPAINT_BIT) 
+		{
+			PWRLabel_Repaint();
+		}
+
+
+	}
+
+
+	/*旧设计:全部重绘*/
+	// #1. 绘制粉色背景
 	// lcd_set_cursor(260, 8);
 	// lcd_set_brush(0xff7bff);
 	// lcd_fill_rect(60, 15);
-
+	//
 	// // #2. 绘制run mode字符串
 	// lcd_set_cursor(262, 21);
 	// lcd_set_pen(0x000000);
 	// lcd_print_string("Run Mode");
-
+	//
 	// // #1. 绘制灰色背景
-
 	// lcd_set_cursor(260, 23);
 	// lcd_set_brush(0xcccccc);
 	// lcd_fill_rect(60, 35);
-
+	//
 	// // #2. 绘制run mode字符串
 	// lcd_set_cursor(262, 43);
 	// lcd_set_pen(0x000000);
 	// lcd_print_string("One-Shot");
-
-	for(;;)
-	{
-		DMMLabel_Repaint();
-		PWRLabel_Repaint();
-		vTaskDelay(pdMS_TO_TICKS(200));
-	}
+	//
+	// for(;;)
+	// {
+	// 	DMMLabel_Repaint();
+	// 	PWRLabel_Repaint();
+	// 	vTaskDelay(pdMS_TO_TICKS(200)); // 200ms 一次重新绘制
+	// }
 }
 
 //
