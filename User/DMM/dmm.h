@@ -15,6 +15,8 @@ typedef struct {
     float Vdda; //供电电压
 
     float Vpwr; //稳压电源当前电压
+
+    float Vtrigger;//触发电压
 } DMM_Data_t;
 
 void DMM_Init(void);

@@ -1,6 +1,8 @@
 #include "lcd.h"
 #include "scale_panel.h"
 #include "vernier_panel.h"
+#include "dmm.h"
+
 
 void Waveform_Panel_Repaint(void)
 {
@@ -12,7 +14,12 @@ void Waveform_Panel_Repaint(void)
     WaveformParamInit.CursorY2Pct = Get_Y2_Vernier();
     WaveformParamInit.XScale = Get_X_Scale();
     WaveformParamInit.YScale = Get_Y_Scale();
+    WaveformParamInit.Trigger = DMM_GetData().Vtrigger;
 
     lcd_draw_waveform(&WaveformParamInit);
 
 }
+
+
+
+

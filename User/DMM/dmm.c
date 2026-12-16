@@ -193,18 +193,23 @@ void HAL_ADCEx_InjectedConvCpltCallback(ADC_HandleTypeDef* hadc)
 
         float V_Pwr = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_3) / 4095.0f * Vdda * 13.0f;
 
+        float V_trigger = HAL_ADCEx_InjectedGetValue(&hadc1, ADC_INJECTED_RANK_4) / 4095.0f * Vdda * 2.0f - 2.5f;
+
         // 把原始数据直接覆写入邮箱
+
         data.Range = DMM_GetRange(); // 50 V 电压档
         data.Value = DMM_GetValue(data.Range, V_DMM); //
         data.Vdda  = Vdda;
         data.Vpwr  = V_Pwr;
+
+        data.Vtrigger =  V_trigger;
         // 覆写邮箱：不管邮箱里有没有旧数据，都直接用新数据覆盖，永远不会失败
         // 第3个参数传地址：如果写入唤醒了更高优先级的任务，API会把回执单改成 pdTRUE
         xQueueOverwriteFromISR(xMailboxForDMM, &data, &xHigherPriorityTaskWoken);
 
         extern EventGroupHandle_t xEventGroupForLCD;
 
-        xEventGroupSetBitsFromISR(xEventGroupForLCD, DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT,&xHigherPriorityTaskWoken);
+        xEventGroupSetBitsFromISR(xEventGroupForLCD, DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT | WAVEFORM_PANEL_RAPAINT_BIT,&xHigherPriorityTaskWoken);
 
 
         // 根据回执单决定是否切换任务：
