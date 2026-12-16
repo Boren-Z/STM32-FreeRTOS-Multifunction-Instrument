@@ -18,7 +18,7 @@
  * @retval None
  */
 
-void vKeyTask(void *pvParameters)
+void vKey_Task(void *pvParameters)
 {
 	Key1_Init();
 	Key2_Init();

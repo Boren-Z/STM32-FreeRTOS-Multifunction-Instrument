@@ -20,37 +20,12 @@ enable_language(C ASM)
 
 set(PROJECT_NAME FreeRTOS)
 
-# 假如的路径文件添加到include_directories中，文件管理，一般情况下会自动请求。
 # Create an executable object type
 add_executable(${PROJECT_NAME}
-  Drivers/Key.h
-  Drivers/Key.c
-  User/Keys/Key1.h
-  User/Keys/Key1.c
-  User/Keys/Key2.h
-  User/Keys/Key2.c
-  User/Keys/Key3.c
-  User/Keys/Key3.h
-  User/Keys/Key4.h
-  User/Keys/Key4.c
-  User/Keys/Key_Down.h
-  User/Keys/Key_Up.h
-  User/Keys/Key_Down.c
-  User/Keys/Key_Up.c
-  User/Task/Buzzer_Task.c
-  User/Task/Buzzer_Task.h
-  Drivers/Buzzer.h
   Drivers/Buzzer.c
+  Drivers/Buzzer.h
   User/Buzzer/Buzzer1.h
-  User/Buzzer/Buzzer1.c
-  User/Task/LCD_Task.h
-  User/Task/LCD_Task.c
-  User/LCD/LCD.c
-  User/LCD/LCD.h
-  User/Task/image_a.h
-  User/Task/image_b.h
-
-  )
+  User/Buzzer/Buzzer1.c)
 
 # Include additional CMake files for flags, components, and files
 include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/flags.cmake)
@@ -62,15 +37,14 @@ target_sources(${PROJECT_NAME} PRIVATE
   # User defined sources
 )
 
-# 假如的路径文件夹添加到include_directories中，主要管理include文件夹，
 # Add include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
+  # User defined include directories
     "${CMAKE_CURRENT_SOURCE_DIR}/Drivers"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Buzzer"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/LCD"
-
 )
 
 # Compiler options
@@ -88,12 +62,8 @@ target_link_options(${PROJECT_NAME} PRIVATE
   # User defined linker options
 )
 
-# Add additional linker search directories
-target_link_directories(${PROJECT_NAME} PRIVATE
-  # Add additional linker search directories here
-)
-
 # Add additional linker libraries
 target_link_libraries(${PROJECT_NAME} PRIVATE
   # Add additional linker libraries here
+  "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/lcd.a"
 )

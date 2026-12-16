@@ -129,6 +129,8 @@ target_include_directories(${PROJECT_NAME} PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/CMSIS/Include"
     "${CMAKE_CURRENT_SOURCE_DIR}/FreeRTOS/Inc"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys"
 )
 
 target_compile_definitions(${PROJECT_NAME} PUBLIC 
@@ -202,7 +204,23 @@ target_link_options(${PROJECT_NAME} PUBLIC
         -static
     >
 
+    # Linker flags specific to Debug build type
+    $<$<CONFIG:Debug>: 
+        --specs=nano.specs
+        -T${CMAKE_CURRENT_BINARY_DIR}/STM32F103RCTX_FLASH.ld
+        --specs=nosys.specs
+        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/FreeRTOS.map
+        -static
+    >
 
+    # Linker flags specific to Release build type
+    $<$<CONFIG:Release>: 
+        --specs=nano.specs
+        -T${CMAKE_CURRENT_BINARY_DIR}/STM32F103RCTX_FLASH.ld
+        --specs=nosys.specs
+        -Wl,-Map=${CMAKE_CURRENT_BINARY_DIR}/FreeRTOS.map
+        -static
+    >
 
 )
 # Clean .map file

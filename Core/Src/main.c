@@ -21,16 +21,13 @@
 
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
-#include <string.h>
 #include "FreeRTOS.h"
-#include "projdefs.h"
-#include "stm32f1xx_hal_gpio.h"
 #include "task.h"
 #include "key_task.h"
 #include "buzzer_task.h"
-#include "semphr.h"
-#include "LCD_Task.h"
-
+#include "lcd_task.h"
+#include "Buzzer.h"
+#include "Buzzer1.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -70,16 +67,15 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-void vLED1Task(void *pvParameters)
+static void vLED1_Task(void *pvParameters)
 {
-  for (; ; ) 
-  {
-    HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
-    vTaskDelay(pdMS_TO_TICKS(150));
-    HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
-    vTaskDelay(pdMS_TO_TICKS(150));
-  }
-  vTaskDelete(NULL);
+	for(;;)
+	{
+		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+		vTaskDelay(pdMS_TO_TICKS(100));
+		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+		vTaskDelay(pdMS_TO_TICKS(100));
+	}
 }
 /* USER CODE END 0 */
 
@@ -116,21 +112,14 @@ int main(void)
   MX_USART1_UART_Init();
   MX_SPI1_Init();
   /* USER CODE BEGIN 2 */
-
-
+  // Buzzer_Init();
   LCDTask_Init();
 
-
-  xTaskCreate(vKeyTask, "KEY", 128, NULL, 3, NULL);
-  
-  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 1, NULL);
-
-  xTaskCreate(vLCDTask, "LCD", 256, NULL, 2, NULL);
-
-  xTaskCreate(vLED1Task, "LED1", 32, NULL, 1, NULL);
-
+  xTaskCreate(vKey_Task, "KEY", 128, NULL, 3, NULL);
+  xTaskCreate(vBuzzer_Task, "BUZZER", 32, NULL, 1, NULL);
+  xTaskCreate(vLCD_Task, "LCD", 256, NULL, 2, NULL);
+  xTaskCreate(vLED1_Task, "LED1", 32, NULL, 1, NULL);
   vTaskStartScheduler();
-
   /* USER CODE END 2 */
 
   /* Infinite loop */
@@ -206,7 +195,7 @@ static void MX_SPI1_Init(void)
   hspi1.Init.CLKPolarity = SPI_POLARITY_LOW;
   hspi1.Init.CLKPhase = SPI_PHASE_1EDGE;
   hspi1.Init.NSS = SPI_NSS_SOFT;
-  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_256;
+  hspi1.Init.BaudRatePrescaler = SPI_BAUDRATEPRESCALER_4;
   hspi1.Init.FirstBit = SPI_FIRSTBIT_MSB;
   hspi1.Init.TIMode = SPI_TIMODE_DISABLE;
   hspi1.Init.CRCCalculation = SPI_CRCCALCULATION_DISABLE;
@@ -289,13 +278,13 @@ static void MX_GPIO_Init(void)
   __HAL_RCC_GPIOB_CLK_ENABLE();
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOC, LED3_Pin|LED1_Pin|Buzzer_Pin|LCD_Receive_Send_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOC, LED3_Pin|LED1_Pin|BUZZER_Pin|LCD_RS_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
-  HAL_GPIO_WritePin(GPIOB, LCD_RST_Pin|LCD_BackLight_Pin, GPIO_PIN_RESET);
+  HAL_GPIO_WritePin(GPIOB, LCD_RST_Pin|LCD_BL_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pins : KEY_UP_Pin KEY_DOWN_Pin KEY3_Pin KEY4_Pin
                            KEY1_Pin */
@@ -305,8 +294,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LED3_Pin LED1_Pin Buzzer_Pin LCD_Receive_Send_Pin */
-  GPIO_InitStruct.Pin = LED3_Pin|LED1_Pin|Buzzer_Pin|LCD_Receive_Send_Pin;
+  /*Configure GPIO pins : LED3_Pin LED1_Pin BUZZER_Pin LCD_RS_Pin */
+  GPIO_InitStruct.Pin = LED3_Pin|LED1_Pin|BUZZER_Pin|LCD_RS_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -325,8 +314,8 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(LCD_NSS_GPIO_Port, &GPIO_InitStruct);
 
-  /*Configure GPIO pins : LCD_RST_Pin LCD_BackLight_Pin */
-  GPIO_InitStruct.Pin = LCD_RST_Pin|LCD_BackLight_Pin;
+  /*Configure GPIO pins : LCD_RST_Pin LCD_BL_Pin */
+  GPIO_InitStruct.Pin = LCD_RST_Pin|LCD_BL_Pin;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
@@ -338,11 +327,7 @@ static void MX_GPIO_Init(void)
 }
 
 /* USER CODE BEGIN 4 */
-void vApplicationStackOverflowHook(TaskHandle_t xTask, char *pcTaskName)
-{
-    HAL_UART_Transmit(&huart1, (const uint8_t *)"Stack Overflow!\n", strlen("Stack Overflow!\n"), HAL_MAX_DELAY);
-    while(1);
-}
+
 /* USER CODE END 4 */
 
 /**

@@ -1,6 +1,7 @@
 #include "FreeRTOS.h"
 #include <string.h>
 #include "Buzzer.h"
+#include "Buzzer1.h"
 #include "Buzzer_Task.h"
 #include "semphr.h"
 
@@ -8,9 +9,9 @@ static BuzzerHandle_TypeDef buzzer1Handle;
 
 void Buzzer1_Init(void)
 {
-    buzzer1Handle.GPIO_Port = Buzzer_GPIO_Port;
+    buzzer1Handle.GPIO_Port = BUZZER_GPIO_Port;
     
-    buzzer1Handle.GPIO_Pin = Buzzer_Pin;
+    buzzer1Handle.GPIO_Pin = BUZZER_Pin;
 
     buzzer1Handle.xBuzzerSemaphore = xSemaphoreCreateBinary();
 
