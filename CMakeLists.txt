@@ -43,6 +43,10 @@ add_executable(${PROJECT_NAME}
   Drivers/Buzzer.c
   User/Buzzer/Buzzer1.h
   User/Buzzer/Buzzer1.c
+  User/Task/LCD_Task.h
+  User/Task/LCD_Task.c
+  User/LCD/LCD.c
+  User/LCD/LCD.h
   )
 
 # Include additional CMake files for flags, components, and files
@@ -62,6 +66,7 @@ target_include_directories(${PROJECT_NAME} PRIVATE
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Buzzer"
+    "${CMAKE_CURRENT_SOURCE_DIR}/User/LCD"
 
 )
 

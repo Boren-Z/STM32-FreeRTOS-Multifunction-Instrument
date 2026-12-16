@@ -4,7 +4,7 @@
 #include "Buzzer_Task.h"
 #include "semphr.h"
 
-static BuzzerHandle_TypeDef buzzer1Handle;// instance handle for buzzer
+static BuzzerHandle_TypeDef buzzer1Handle;
 
 void Buzzer1_Init(void)
 {

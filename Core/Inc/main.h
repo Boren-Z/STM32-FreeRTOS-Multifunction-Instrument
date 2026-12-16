@@ -75,6 +75,10 @@ void Error_Handler(void);
 #define KEY1_GPIO_Port GPIOC
 #define KEY2_Pin GPIO_PIN_8
 #define KEY2_GPIO_Port GPIOA
+#define LCD_RST_Pin GPIO_PIN_4
+#define LCD_RST_GPIO_Port GPIOB
+#define LCD_BackLight_Pin GPIO_PIN_6
+#define LCD_BackLight_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 
