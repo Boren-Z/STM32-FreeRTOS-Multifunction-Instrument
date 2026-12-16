@@ -67,11 +67,11 @@ static void BacklightControl(uint8_t on)
 {
 	if(on == 0)
 	{
-		HAL_GPIO_WritePin(LCD_BL_GPIO_Port, LCD_BL_Pin, GPIO_PIN_RESET);
+		HAL_GPIO_WritePin(LCD_BackLight_GPIO_Port, LCD_BackLight_Pin, GPIO_PIN_RESET);
 	}
 	else
 	{
-		HAL_GPIO_WritePin(LCD_BL_GPIO_Port, LCD_BL_Pin, GPIO_PIN_SET);
+		HAL_GPIO_WritePin(LCD_BackLight_GPIO_Port, LCD_BackLight_Pin, GPIO_PIN_SET);
 	}
 }
 
@@ -94,7 +94,7 @@ static void SendCommand(uint8_t Cmd)
 {
 	extern SPI_HandleTypeDef hspi1;
 
-	HAL_GPIO_WritePin(LCD_RS_GPIO_Port, LCD_RS_Pin, GPIO_PIN_RESET);
+	HAL_GPIO_WritePin(LCD_Receive_Send_GPIO_Port, LCD_Receive_Send_Pin, GPIO_PIN_RESET);
 	HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_RESET);
 	HAL_SPI_Transmit(&hspi1, &Cmd, 1, HAL_MAX_DELAY);
 	HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_SET);
@@ -109,9 +109,9 @@ static void SendData(uint8_t *pData, uint16_t Size)
 {
 	extern SPI_HandleTypeDef hspi1;
 
-	HAL_GPIO_WritePin(LCD_RS_GPIO_Port, LCD_RS_Pin, GPIO_PIN_SET);
+	HAL_GPIO_WritePin(LCD_Receive_Send_GPIO_Port, LCD_Receive_Send_Pin, GPIO_PIN_SET);
 	HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_RESET);
-//	HAL_SPI_Transmit(&hspi1, pData, Size, HAL_MAX_DELAY);
+	// HAL_SPI_Transmit(&hspi1, pData, Size, HAL_MAX_DELAY);
 	HAL_SPI_Transmit_DMA(&hspi1, pData, Size);
 	xSemaphoreTake(xSemaphrForDMA, portMAX_DELAY);
 

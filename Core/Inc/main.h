@@ -69,14 +69,26 @@ void Error_Handler(void);
 #define LED3_GPIO_Port GPIOC
 #define LED1_Pin GPIO_PIN_3
 #define LED1_GPIO_Port GPIOC
-#define BUZZER_Pin GPIO_PIN_8
-#define BUZZER_GPIO_Port GPIOC
+#define Voltage_50V_Pin GPIO_PIN_12
+#define Voltage_50V_GPIO_Port GPIOB
+#define Voltage_10V_Pin GPIO_PIN_13
+#define Voltage_10V_GPIO_Port GPIOB
+#define Voltage_2V_Pin GPIO_PIN_14
+#define Voltage_2V_GPIO_Port GPIOB
+#define Resistor_10k__Pin GPIO_PIN_15
+#define Resistor_10k__GPIO_Port GPIOB
+#define Resistor_100k__Pin GPIO_PIN_6
+#define Resistor_100k__GPIO_Port GPIOC
+#define Resistor_1m__Pin GPIO_PIN_7
+#define Resistor_1m__GPIO_Port GPIOC
+#define Buzzer_Pin GPIO_PIN_8
+#define Buzzer_GPIO_Port GPIOC
 #define KEY1_Pin GPIO_PIN_9
 #define KEY1_GPIO_Port GPIOC
 #define KEY2_Pin GPIO_PIN_8
 #define KEY2_GPIO_Port GPIOA
-#define LCD_RS_Pin GPIO_PIN_12
-#define LCD_RS_GPIO_Port GPIOC
+#define LCD_Receive_Send_Pin GPIO_PIN_12
+#define LCD_Receive_Send_GPIO_Port GPIOC
 #define LCD_NSS_Pin GPIO_PIN_2
 #define LCD_NSS_GPIO_Port GPIOD
 #define LCD_SCK_Pin GPIO_PIN_3
@@ -85,8 +97,8 @@ void Error_Handler(void);
 #define LCD_RST_GPIO_Port GPIOB
 #define LCD_MOSI_Pin GPIO_PIN_5
 #define LCD_MOSI_GPIO_Port GPIOB
-#define LCD_BL_Pin GPIO_PIN_6
-#define LCD_BL_GPIO_Port GPIOB
+#define LCD_BackLight_Pin GPIO_PIN_6
+#define LCD_BackLight_GPIO_Port GPIOB
 
 /* USER CODE BEGIN Private defines */
 

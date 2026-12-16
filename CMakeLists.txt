@@ -22,8 +22,10 @@ set(PROJECT_NAME FreeRTOS)
 
 # Create an executable object type
 add_executable(${PROJECT_NAME}
-  Drivers/Buzzer.c
-  Drivers/Buzzer.h
+  Drivers/Buzzer_Driver/Buzzer.c
+  Drivers/Buzzer_Driver/Buzzer.h
+  Drivers/Key_Driver/Key.c
+  Drivers/Key_Driver/Key.h
   User/Buzzer/Buzzer1.h
   User/Buzzer/Buzzer1.c
   User/DMM/dmm.h
@@ -40,12 +42,22 @@ include(${CMAKE_CURRENT_SOURCE_DIR}/cmake/files.cmake)
 # Add sources to executable/library
 target_sources(${PROJECT_NAME} PRIVATE
   # User defined sources
+  # "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc.c"
+  # "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_adc_ex.c"
 )
+
+# Automatically compile all HAL driver sources (CubeMX copies in new ones when peripherals are added)
+file(GLOB HAL_SRCS CONFIGURE_DEPENDS
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/STM32F1xx_HAL_Driver/Src/*.c")
+target_sources(${PROJECT_NAME} PRIVATE ${HAL_SRCS})
 
 # Add include directories
 target_include_directories(${PROJECT_NAME} PRIVATE
   # User defined include directories
     "${CMAKE_CURRENT_SOURCE_DIR}/Drivers"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Buzzer_Driver"
+    "${CMAKE_CURRENT_SOURCE_DIR}/Drivers/Key_Driver"
+
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Keys"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Task"
     "${CMAKE_CURRENT_SOURCE_DIR}/User/Buzzer"

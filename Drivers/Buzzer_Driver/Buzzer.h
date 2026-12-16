@@ -7,7 +7,6 @@ typedef struct
     /*作为配置存在*/
     GPIO_TypeDef*    GPIO_Port;
     uint16_t         GPIO_Pin;
-
 } BuzzerHandle_TypeDef;
 
 
