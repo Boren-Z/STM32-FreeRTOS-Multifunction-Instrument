@@ -36,14 +36,17 @@ void vBuzzer_Task(void *pvParameters)
     {
         
         xSemaphoreTake(xBuzzerSemaphore, portMAX_DELAY);
-        for (int i=0; i<5; i++) 
-        {
-            Buzzer1_On();
-            vTaskDelay(pdMS_TO_TICKS(100));
-            Buzzer1_Off();
-            vTaskDelay(pdMS_TO_TICKS(1000));
-        }
+        // for (int i=0; i<5; i++) 
+        // {
+        //     Buzzer1_On();
+        //     vTaskDelay(pdMS_TO_TICKS(100));
+        //     Buzzer1_Off();
+        //     vTaskDelay(pdMS_TO_TICKS(1000));
+        // }
 
+        Buzzer1_On();
+        vTaskDelay(pdMS_TO_TICKS(100));
+        Buzzer1_Off();
     }
     
     vTaskDelete(NULL); // Delete the task if it ever exits the loop (it shouldn't)

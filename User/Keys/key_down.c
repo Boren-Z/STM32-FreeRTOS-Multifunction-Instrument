@@ -1,5 +1,7 @@
 #include <string.h>
-#include "key.h"
+#include "buzzer_task.h"
+#include "Key.h"
+#include "signalgenerator_panel.h"
 
 
 static KeyHandle_TypeDef keyDOWNHandle; // 按键DOWN的句柄，包含按键的GPIO端口和引脚号，以及按键回调函数指针
@@ -47,9 +49,13 @@ void Key_Down_Scan(void)
  */
 static void Key_DOWN_Callback(void)
 {
-	extern UART_HandleTypeDef huart1; // 声明外部UART句柄，用于发送数据
-	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY_DOWN Clicked.\n", 
-	strlen("KEY_DOWN Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
+	// extern UART_HandleTypeDef huart1; // 声明外部UART句柄，用于发送数据
+	// HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY_DOWN Clicked.\n", 
+	// strlen("KEY_DOWN Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
+
+
+    BuzzerTask_Trigger();
+    SignalGeneratorPanel_Adjust(1);
 }
 
 

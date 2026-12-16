@@ -1,5 +1,7 @@
 #include <string.h>
-#include "key.h"
+#include "Key.h"
+#include "buzzer_task.h"
+#include "signalgenerator_panel.h"
 
 static KeyHandle_TypeDef key3Handle;
 
@@ -27,8 +29,12 @@ void Key3_Scan(void)
  */
 static void Key3Callback(void)
 {
-	extern UART_HandleTypeDef huart1; // 声明外部UART句柄，用于发送数据
-	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY3 Clicked.\n", 
-	strlen("KEY3 Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
+// 	extern UART_HandleTypeDef huart1; // 声明外部UART句柄，用于发送数据
+// 	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY3 Clicked.\n", 
+// 	strlen("KEY3 Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
+
+    BuzzerTask_Trigger();
+
+    SignalGeneratorPanel_Deselect();
 }
 

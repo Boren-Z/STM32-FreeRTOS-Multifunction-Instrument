@@ -1,5 +1,6 @@
-#include "key.h"
+#include "Key.h"
 #include "buzzer_task.h"
+#include "signalgenerator_panel.h"
 
 
 static KeyHandle_TypeDef key1Handle;
@@ -33,5 +34,7 @@ static void Key1Callback(void)
 	// HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY1 Clicked.\n", 
 	// strlen("KEY1 Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
     BuzzerTask_Trigger();
+
+    SignalGeneratorPanel_Deselect();
 }
 
