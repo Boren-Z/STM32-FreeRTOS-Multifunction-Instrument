@@ -12,7 +12,7 @@ extern ADC_HandleTypeDef hadc1;
 
 static uint16_t rawData[1024];
 
-static float waveform[1024];//换算之后的电压值，数据类型浮点
+static float waveform[1024];//换算之后的电压值，数据类型浮点.
  
 void Waveform_Capture_Init(void)
 {
@@ -53,11 +53,10 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 
         __HAL_GPIO_EXTI_CLEAR_FLAG(OSC_TriggerADC_Pin);         //清除旧的标志为
 
-        HAL_NVIC_ClearPendingIRQ(OSC_TriggerADC_EXTI_IRQn);//清除EXTI3中断标志位
+        HAL_NVIC_ClearPendingIRQ(OSC_TriggerADC_EXTI_IRQn);     //清除EXTI3中断标志位
 
-        HAL_NVIC_EnableIRQ(OSC_TriggerADC_EXTI_IRQn);      //曾经的隐秘bug，导致波形只触发一次
+        HAL_NVIC_EnableIRQ(OSC_TriggerADC_EXTI_IRQn);           //曾经的隐秘bug，导致波形只触发一次
     }
-           //中断恢复
 }
 
 
