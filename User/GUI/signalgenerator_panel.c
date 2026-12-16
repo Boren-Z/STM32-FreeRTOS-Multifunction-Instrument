@@ -7,7 +7,25 @@
 #include "signalgenerator_panel.h"
 
 
-static Cursor_SG_Pos_t position = CURSOR_SHAPE;     // 光标位置
+
+typedef enum
+{
+    CURSOR_NONE = -1,   // 无选中
+    CURSOR_SHAPE = 0,   // 波形参数
+    CURSOR_FREQ = 1,    // 频率参数
+    CURSOR_COUNT        // 参数个数
+} Cursor_SG_Pos_t;
+
+typedef enum
+{
+    SHAPE_OFF = 0,
+    SHAPE_SIN,
+    SHAPE_TRI,
+    SHAPE_SQR,
+    SHAPE_COUNT         
+} SG_Shape_t;
+
+static Cursor_SG_Pos_t position = CURSOR_NONE;     // 光标位置
 
 static SG_Shape_t shape = SHAPE_SIN;
 
@@ -54,7 +72,6 @@ void SignalGeneratorPanel_Repaint(void)
     // 参数具体值
     lcd_set_cursor(280, 212);
     lcd_set_pen(0x000000);
-
     lcd_print_string(shapeName[shape]);
 
     // 5* 绘制第二个参数

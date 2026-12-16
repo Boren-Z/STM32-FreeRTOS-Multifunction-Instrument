@@ -11,7 +11,7 @@
 #include "lcd_task.h"
 #include "signalgenerator_panel.h"
 #include "run_type_panel.h"
-
+#include "scale_panel.h"
 
 static SemaphoreHandle_t xSemaphrForDMA;
 EventGroupHandle_t xEventGroupForLCD;		// 需要被外部调用
@@ -68,6 +68,10 @@ void vLCD_Task(void *pvParameters)
 			Run_Type_Panel_Repaint();
 		}
 
+		if (bits & SCALE_LABEL_RAPAINT_BIT) //如果bit位从0变1,重绘缩放面板
+		{
+			Scale_Panel_Repaint();
+		}
 
 	}
 

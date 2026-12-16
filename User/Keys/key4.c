@@ -3,6 +3,7 @@
 #include "buzzer_task.h"
 #include "signalgenerator_panel.h"
 #include "run_type_panel.h"
+#include "scale_panel.h"
 
 static KeyHandle_TypeDef key4Handle;
 
@@ -38,6 +39,6 @@ static void Key4Callback(void)
     Run_Type_Panel_Deselect();
     SignalGeneratorPanel_Select();
 
-
+    Scale_Panel_Deselect();
 }
 
