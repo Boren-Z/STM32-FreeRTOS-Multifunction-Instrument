@@ -5,7 +5,7 @@
 
 void LCDTask_Init(void);
 
-
+void vLCDTask(void *pvParameters);
 
 
 

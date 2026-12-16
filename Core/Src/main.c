@@ -120,10 +120,13 @@ int main(void)
 
   xTaskCreate(vKeyTask, "KEY", 128, NULL, 3, NULL);
   
-  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 1, NULL);
+  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 4, NULL);
 
 
-  xTaskCreate(vLED1Task, "LED1", 32, NULL, 1, NULL);
+  xTaskCreate(vLED1Task, "LED1", 32, NULL, 2, NULL);
+
+  xTaskCreate(vLCDTask, "LCD", 256, NULL, 1, NULL);
+
 
   vTaskStartScheduler();
 

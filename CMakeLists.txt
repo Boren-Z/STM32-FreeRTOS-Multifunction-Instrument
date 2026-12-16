@@ -47,6 +47,9 @@ add_executable(${PROJECT_NAME}
   User/Task/LCD_Task.c
   User/LCD/LCD.c
   User/LCD/LCD.h
+  User/Task/image_a.h
+  User/Task/image_b.h
+
   )
 
 # Include additional CMake files for flags, components, and files
