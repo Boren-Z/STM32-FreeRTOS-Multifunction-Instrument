@@ -71,7 +71,7 @@ void Run_Type_Panel_Select(void)
 
     RunType = (RunType + 1) % 2;
 
-    xEventGroupSetBits(xEventGroupForLCD, RUNTYPE_LABEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, RUNTYPE_PANEL_RAPAINT_BIT);
 }
 
 
@@ -82,6 +82,6 @@ void Run_Type_Panel_Deselect(void)
 
     CursorPos = CURSOR_NONE;
 
-    xEventGroupSetBits(xEventGroupForLCD, RUNTYPE_LABEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, RUNTYPE_PANEL_RAPAINT_BIT);
 }
 

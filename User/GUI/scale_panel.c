@@ -32,7 +32,7 @@ static const float XScaleList[] = { 10.0e-6f,   20.0e-6f,   50.0e-6f,
 //列表长
 static const int XScaleListLen = sizeof(XScaleList)/ sizeof(float);
 //档位在列表中位置
-static int xScaleIndex = 5;
+static int XScaleIndex = 5;
 
 //缩放信息列表(Voltage)
 static const float YScaleList[] = { 1.0e-3f,    2.0e-3f,    5.0e-3f, 
@@ -108,7 +108,7 @@ void Scale_Panel_Select(void)
         position = (position+1) % 2;
     }
 
-    xEventGroupSetBits(xEventGroupForLCD, SCALE_LABEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, SCALE_PANEL_RAPAINT_BIT);
 }
 
 void Scale_Panel_Deselect(void)
@@ -117,7 +117,7 @@ void Scale_Panel_Deselect(void)
 
     position = CURSOR_NONE;
 
-    xEventGroupSetBits(xEventGroupForLCD, SCALE_LABEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, SCALE_PANEL_RAPAINT_BIT);
 
 }
 
@@ -128,9 +128,9 @@ void Scale_Panel_Adjust(int Direction)
 
     if (position == CURSOR_X) //第一个参数选中
     {
-        xScaleIndex = xScaleIndex + Direction;//索引案件切换
-        if (xScaleIndex < 0) xScaleIndex = 0;
-        if (xScaleIndex >= XScaleListLen) xScaleIndex = XScaleListLen-1;
+        XScaleIndex = XScaleIndex + Direction;//索引案件切换
+        if (XScaleIndex < 0) XScaleIndex = 0;
+        if (XScaleIndex >= XScaleListLen) XScaleIndex = XScaleListLen-1;
     }
 
     else //第二个
@@ -138,12 +138,23 @@ void Scale_Panel_Adjust(int Direction)
         YScaleIndex = YScaleIndex + Direction;//索引案件切换
         if (YScaleIndex < 0) YScaleIndex = 0;
         if (YScaleIndex >= YScaleListLen) YScaleIndex = YScaleListLen-1;
-    
+
     }
 
-
+    // 调整档位时同时也对标签置位，调用 Scale_Label_Repaint() 数值刷新
+    xEventGroupSetBits(xEventGroupForLCD, SCALE_PANEL_RAPAINT_BIT | SCALE_LABEL_RAPAINT_BIT);
 
 
 }
 
 
+float GetXScale(void)
+{
+    return XScaleList[XScaleIndex];
+}
+
+
+float GetYScale(void)
+{
+    return YScaleList[YScaleIndex];
+}

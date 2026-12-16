@@ -2,6 +2,7 @@
 #include "Key.h"
 #include "buzzer_task.h"
 #include "signalgenerator_panel.h"
+#include "scale_panel.h"
 
 static KeyHandle_TypeDef keyUPHandle;
 
@@ -42,6 +43,8 @@ static void Key_UP_Callback(void)
     BuzzerTask_Trigger();
     
     SignalGeneratorPanel_Adjust(1);
+
+    Scale_Panel_Adjust(1);
 }
 
 

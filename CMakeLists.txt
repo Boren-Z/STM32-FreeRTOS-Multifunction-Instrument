@@ -40,6 +40,8 @@ add_executable(${PROJECT_NAME}
   User/GUI/run_type_panel.c
   User/GUI/scale_panel.h
   User/GUI/scale_panel.c
+  User/GUI/scale_label.h
+  User/GUI/scale_label.c
   )
 
 # Include additional CMake files for flags, components, and files
