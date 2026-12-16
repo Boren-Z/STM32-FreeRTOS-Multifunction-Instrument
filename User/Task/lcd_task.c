@@ -9,7 +9,7 @@
 #include "pwr_label.h"
 #include "event_groups.h"
 #include "lcd_task.h"
-
+#include "signalgenerator_panel.h"
 
 
 static SemaphoreHandle_t xSemaphrForDMA;
@@ -41,6 +41,8 @@ void vLCD_Task(void *pvParameters)
 {
 	lcd_clear();
 
+	xEventGroupSetBits(xEventGroupForLCD, ALL_LABELS_RAPAINT_BITS_READY);
+
 	/*新设计：按需重绘*/
 
 	for (; ; ) 
@@ -54,6 +56,10 @@ void vLCD_Task(void *pvParameters)
 		if (bits & PWR_LABEL_RAPAINT_BIT) 
 		{
 			PWRLabel_Repaint();
+		}
+		if (bits & SigGen_LABEL_RAPAINT_BIT) 
+		{
+			SignalGeneratorPanel_Repaint();
 		}
 
 

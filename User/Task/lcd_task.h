@@ -7,9 +7,9 @@
 
 #define PWR_LABEL_RAPAINT_BIT ((EventBits_t)(0x01 << 1))
 
+#define SigGen_LABEL_RAPAINT_BIT ((EventBits_t)(0x01 << 2))
 
-
-#define ALL_LABELS_RAPAINT_BITS_READY (DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT)
+#define ALL_LABELS_RAPAINT_BITS_READY (DMM_LABEL_RAPAINT_BIT | PWR_LABEL_RAPAINT_BIT | SigGen_LABEL_RAPAINT_BIT)
 
 void LCDTask_Init(void);
 void vLCD_Task(void *pvParameters);
