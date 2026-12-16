@@ -29,30 +29,30 @@ static int vernier_Y2_position = 50;
 void Vernier_Panel_Repaint(void)
 {
     // 1* 绘制洋红色背景
-    lcd_set_brush(0xff7bff);
-    lcd_set_cursor(260, 127);       // 标题背景坐标
+    lcd_set_brush(CARD_LABEL_COLOUR);
+    lcd_set_cursor(260, 126);       // 标题背景坐标
     lcd_fill_rect(60, 15);  //颜色填充
 
     // 2* 绘制标题文字
     lcd_set_pen(0x000000);          //画笔颜色
-    lcd_set_cursor(265, 140);       //字迹坐标
+    lcd_set_cursor(265, 139);       //字迹坐标
     lcd_print_string("VERNIER");
 
     // 3* 绘制数字面板背景
-    lcd_set_brush(0xcccccc);
-    lcd_set_cursor(260, 142);
+    lcd_set_brush(CARD_BACKGROUND_COLOUR);
+    lcd_set_cursor(260, 141);
     lcd_fill_rect(60, 35);
 
     // 4* 绘制第一个参数
     if (cursor_position == CURSOR_X1) 
     {
-        lcd_set_brush(0x00ffff);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
         lcd_set_cursor(271, 148);
         lcd_fill_rect(16, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
 
     // 参数具体值
@@ -63,13 +63,13 @@ void Vernier_Panel_Repaint(void)
     // 5* 绘制第二个参数
     if (cursor_position == CURSOR_X2) 
     {
-        lcd_set_brush(0x00ffff);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
         lcd_set_cursor(292, 148);
         lcd_fill_rect(16, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
 
     // 参数具体值
@@ -80,13 +80,13 @@ void Vernier_Panel_Repaint(void)
     // 6* 绘制第三个参数
     if (cursor_position == CURSOR_Y1) 
     {
-        lcd_set_brush(0x00ffff);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
         lcd_set_cursor(271, 161);
         lcd_fill_rect(16, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     // 参数具体值
     lcd_set_cursor(272, 171);
@@ -96,13 +96,13 @@ void Vernier_Panel_Repaint(void)
     // 7* 绘制第四个参数
     if (cursor_position == CURSOR_Y2) 
     {
-        lcd_set_brush(0x00ffff);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
         lcd_set_cursor(292, 161);
         lcd_fill_rect(16, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     // 参数具体值
     lcd_set_cursor(293, 171);
@@ -164,7 +164,7 @@ void Vernier_Panel_Adjust(int Direction)
         if (vernier_Y2_position > 100) vernier_Y2_position=100;
     }
 
-    xEventGroupSetBits(xEventGroupForLCD, VERNIER_PANEL_RAPAINT_BIT | WAVEFORM_PANEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, VERNIER_PANEL_RAPAINT_BIT | WAVEFORM_PANEL_RAPAINT_BIT | VERNIER_LABEL_RAPAINT_BIT);
 }
 
 int Get_X1_Vernier(void)

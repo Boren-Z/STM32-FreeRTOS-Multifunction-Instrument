@@ -30,7 +30,7 @@ extern EventGroupHandle_t xEventGroupForLCD;
 void Run_Type_Panel_Repaint(void)
 {
     // 1* 绘制洋红色背景
-    lcd_set_brush(0xff7bff);
+    lcd_set_brush(CARD_LABEL_COLOUR);
     lcd_set_cursor(260, 8);       // 标题背景坐标
     lcd_fill_rect(60, 15);  //颜色填充
 
@@ -40,7 +40,7 @@ void Run_Type_Panel_Repaint(void)
     lcd_print_string("RUN TYPE");
 
     // 3* 绘制数字面板背景
-    lcd_set_brush(0xcccccc);
+    lcd_set_brush(CARD_BACKGROUND_COLOUR);
     lcd_set_cursor(260, 23);
     lcd_fill_rect(60, 35);
 
@@ -49,13 +49,13 @@ void Run_Type_Panel_Repaint(void)
     //光标
     if(CursorPos == CURSOR_ON)
     {
-        lcd_set_brush(0x00ffff);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
         lcd_set_cursor(260, 34);
         lcd_fill_rect(60, 11);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     
     //参数

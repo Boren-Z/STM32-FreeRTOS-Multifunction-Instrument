@@ -44,48 +44,50 @@ static const char *const shapeName[SHAPE_COUNT] = {
 void SignalGeneratorPanel_Repaint(void)
 {
     // 1* 绘制洋红色背景
-    lcd_set_brush(0xff7bff);
-    lcd_set_cursor(260, 184);       // 标题背景坐标
+    lcd_set_brush(CARD_LABEL_COLOUR);
+    lcd_set_cursor(260, 185);       // 标题背景坐标
     lcd_fill_rect(60, 15);  //颜色填充
 
     // 2* 绘制标题文字
     lcd_set_pen(0x000000);          //画笔颜色
-    lcd_set_cursor(270, 197);       //字迹坐标
+    lcd_set_cursor(270, 198);       //字迹坐标
     lcd_print_string("SIGNAL");
 
     // 3* 绘制数字面板背景
-    lcd_set_brush(0xcccccc);
-    lcd_set_cursor(260, 199);
+    lcd_set_brush(CARD_BACKGROUND_COLOUR);
+    lcd_set_cursor(260, 200);
     lcd_fill_rect(60, 35);
 
     // 4* 绘制第一个参数
     if (position == CURSOR_SHAPE) //光标绘制
     {
-        lcd_set_brush(0x00ffff);
-        lcd_set_cursor(262, 202);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
+        lcd_set_cursor(262, 206);
         lcd_fill_rect(58, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     // 参数具体值
-    lcd_set_cursor(280, 212);
+    lcd_set_cursor(280, 216);
     lcd_set_pen(0x000000);
     lcd_print_string(shapeName[shape]);
+
+
 
     // 5* 绘制第二个参数
     if (position == CURSOR_FREQ) 
     {
-        lcd_set_brush(0x00ffff);
-        lcd_set_cursor(262, 212);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
+        lcd_set_cursor(262, 219);
         lcd_fill_rect(58, 10);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
-    lcd_set_cursor(263, 222);
+    lcd_set_cursor(263, 229);
     lcd_set_pen(0x000000);
     lcd_print_float_si(freq, 6, "Hz");
 }

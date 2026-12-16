@@ -46,7 +46,7 @@ static int YScaleIndex = 9;
 void Scale_Panel_Repaint(void)
 {
     // 1* 绘制洋红色背景
-    lcd_set_brush(0xff7bff);
+    lcd_set_brush(CARD_LABEL_COLOUR);
     lcd_set_cursor(260, 67);       // 标题背景坐标
     lcd_fill_rect(60, 35);  //颜色填充
 
@@ -56,39 +56,39 @@ void Scale_Panel_Repaint(void)
     lcd_print_string("SCALE");
 
     // 3* 绘制数字面板背景
-    lcd_set_brush(0xcccccc);
+    lcd_set_brush(CARD_BACKGROUND_COLOUR);
     lcd_set_cursor(260, 82);
     lcd_fill_rect(60, 35);
 
     // 4* 绘制第一个参数
     if (position == CURSOR_X) 
     {
-        lcd_set_brush(0x00ffff);
-        lcd_set_cursor(275, 89);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
+        lcd_set_cursor(275, 94);
         lcd_fill_rect(9, 11);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     // 参数具体值
-    lcd_set_cursor(275, 98);
+    lcd_set_cursor(275, 103);
     lcd_set_pen(0x000000);
     lcd_print_string("X");
 
     // 4* 绘制第二个参数
     if (position == CURSOR_Y) 
     {
-        lcd_set_brush(0x00ffff);
-        lcd_set_cursor(294, 89);
+        lcd_set_brush(CARD_CURSOR_COLOUR);
+        lcd_set_cursor(294, 94);
         lcd_fill_rect(9, 11);
     }
     else 
     {
-        lcd_set_brush(0xcccccc);
+        lcd_set_brush(CARD_BACKGROUND_COLOUR);
     }
     // 参数具体值
-    lcd_set_cursor(295, 98);
+    lcd_set_cursor(295, 103);
     lcd_set_pen(0x000000);
     lcd_print_string("Y");
 

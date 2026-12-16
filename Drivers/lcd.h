@@ -7,6 +7,14 @@
 #include "fp.h"
 #endif
 
+#define CARD_BACKGROUND_COLOUR	0xF2F2F2
+
+#define CARD_LABEL_COLOUR		0x1565C0
+
+#define CARD_CURSOR_COLOUR 		0xBA68C8
+
+#define CARD_SCALE_BG_COLOUR	0x6A1B9A
+
 /* 如果屏幕颜色不对，请使用此宏定义 */
 // #define INVERT_SCREEN_COLOR
 
