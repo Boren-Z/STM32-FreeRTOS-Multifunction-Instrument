@@ -105,7 +105,7 @@ void SignalGeneratorPanel_Select(void)
 
 
     // 由于信号发生器面板变化，时间组发生相应改变
-    xEventGroupSetBits(xEventGroupForLCD, SigGen_PANEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, SIGGEN_PANEL_RAPAINT_BIT);
 
 }
 
@@ -118,7 +118,7 @@ void SignalGeneratorPanel_Deselect(void)
     position = CURSOR_NONE;
 
     // 由于信号发生器面板变化，时间组发生相应改变
-    xEventGroupSetBits(xEventGroupForLCD, SigGen_PANEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, SIGGEN_PANEL_RAPAINT_BIT);
     
 }
 
@@ -152,6 +152,6 @@ void SignalGeneratorPanel_Adjust(int Direction)
         freq = FrequencyList[i];                   //设置频率值为下一个频率点
     }
     // 由于信号发生器面板变化，时间组发生相应改变
-    xEventGroupSetBits(xEventGroupForLCD, SigGen_PANEL_RAPAINT_BIT);
+    xEventGroupSetBits(xEventGroupForLCD, SIGGEN_PANEL_RAPAINT_BIT);
 
 }

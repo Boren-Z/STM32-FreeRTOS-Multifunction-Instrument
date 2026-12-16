@@ -3,6 +3,7 @@
 #include "Key.h"
 #include "signalgenerator_panel.h"
 #include "scale_panel.h"
+#include "vernier_panel.h"
 
 static KeyHandle_TypeDef keyDOWNHandle; // 按键DOWN的句柄，包含按键的GPIO端口和引脚号，以及按键回调函数指针
 
@@ -57,6 +58,7 @@ static void Key_DOWN_Callback(void)
     BuzzerTask_Trigger();
     SignalGeneratorPanel_Adjust(-1);
     Scale_Panel_Adjust(-1);
+    Vernier_Panel_Adjust(-1);
 
 }
 

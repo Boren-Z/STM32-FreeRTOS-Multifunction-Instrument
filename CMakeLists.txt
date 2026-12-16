@@ -42,6 +42,8 @@ add_executable(${PROJECT_NAME}
   User/GUI/scale_panel.c
   User/GUI/scale_label.h
   User/GUI/scale_label.c
+  User/GUI/vernier_panel.h
+  User/GUI/vernier_panel.c
   )
 
 # Include additional CMake files for flags, components, and files

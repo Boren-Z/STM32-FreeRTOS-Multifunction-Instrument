@@ -4,6 +4,7 @@
 #include "signalgenerator_panel.h"
 #include "run_type_panel.h"
 #include "scale_panel.h"
+#include "vernier_panel.h"
 
 
 static KeyHandle_TypeDef key2Handle;
@@ -40,6 +41,7 @@ static void Key2Callback(void)
     Run_Type_Panel_Deselect();
     SignalGeneratorPanel_Deselect();
     Scale_Panel_Select();
+    Vernier_Panel_Deselect();
 }
 
 

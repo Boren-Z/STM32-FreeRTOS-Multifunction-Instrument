@@ -13,6 +13,7 @@
 #include "run_type_panel.h"
 #include "scale_panel.h"
 #include "scale_label.h"
+#include "vernier_panel.h"
 
 static SemaphoreHandle_t xSemaphrForDMA;
 EventGroupHandle_t xEventGroupForLCD;		// 需要被外部调用
@@ -59,7 +60,7 @@ void vLCD_Task(void *pvParameters)
 		{
 			PWRLabel_Repaint();
 		}
-		if (bits & SigGen_PANEL_RAPAINT_BIT) 
+		if (bits & SIGGEN_PANEL_RAPAINT_BIT) 
 		{
 			SignalGeneratorPanel_Repaint();
 		}
@@ -77,6 +78,10 @@ void vLCD_Task(void *pvParameters)
 		if (bits & SCALE_LABEL_RAPAINT_BIT) //如果bit位从0变1,重绘缩放面板
 		{
 			Scale_Label_Repaint();
+		}
+		if (bits & VERNIER_PANEL_RAPAINT_BIT) //如果bit位从0变1,重绘缩放面板
+		{
+			Vernier_Panel_Repaint();
 		}
 	}
 

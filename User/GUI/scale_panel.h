@@ -12,8 +12,8 @@ void Scale_Panel_Deselect(void);
 
 void Scale_Panel_Adjust(int Direction);
 
-float GetXScale(void);
+float Get_X_Scale(void);
 
-float GetYScale(void);
+float Get_Y_Scale(void);
 
 #endif 

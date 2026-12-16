@@ -3,6 +3,7 @@
 #include "buzzer_task.h"
 #include "signalgenerator_panel.h"
 #include "scale_panel.h"
+#include "vernier_panel.h"
 
 static KeyHandle_TypeDef keyUPHandle;
 
@@ -45,6 +46,8 @@ static void Key_UP_Callback(void)
     SignalGeneratorPanel_Adjust(1);
 
     Scale_Panel_Adjust(1);
+
+    Vernier_Panel_Adjust(1);
 }
 
 

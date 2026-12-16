@@ -3,7 +3,6 @@
 #include "event_groups.h"
 #include "lcd_task.h"
 #include "stdio.h"
-#include <sys/_intsup.h>
 
 
 extern EventGroupHandle_t xEventGroupForLCD;
@@ -15,12 +14,12 @@ typedef enum
     CURSOR_Y = 1
 } Scale_Curosr_Pos_t;//有无光标情况下
 
-typedef enum
-{
-    NAME_X,
-    NAME_Y,
-    NAME_COUNT
-} AxisName_t;//有无光标情况下
+// typedef enum
+// {
+//     NAME_X,
+//     NAME_Y,
+//     NAME_COUNT
+// } AxisName_t;//有无光标情况下
 
 static Scale_Curosr_Pos_t position = CURSOR_NONE;
 //缩放信息列表(time)
@@ -46,7 +45,7 @@ static int YScaleIndex = 9;
 
 void Scale_Panel_Repaint(void)
 {
-     // 1* 绘制洋红色背景
+    // 1* 绘制洋红色背景
     lcd_set_brush(0xff7bff);
     lcd_set_cursor(260, 67);       // 标题背景坐标
     lcd_fill_rect(60, 35);  //颜色填充
@@ -148,13 +147,13 @@ void Scale_Panel_Adjust(int Direction)
 }
 
 
-float GetXScale(void)
+float Get_X_Scale(void)
 {
     return XScaleList[XScaleIndex];
 }
 
 
-float GetYScale(void)
+float Get_Y_Scale(void)
 {
     return YScaleList[YScaleIndex];
 }
