@@ -78,13 +78,22 @@ static void MX_TIM3_Init(void);
 /* USER CODE BEGIN 0 */
 static void vLED1_Task(void *pvParameters)
 {
+  TickType_t xPreviouWakeTime = xTaskGetTickCount();//上次苏醒时间
 	for(;;)
 	{
-		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
-		vTaskDelay(pdMS_TO_TICKS(100));
-		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
-		vTaskDelay(pdMS_TO_TICKS(100));
-	}
+		// HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+		// vTaskDelay(pdMS_TO_TICKS(100));
+		// HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+		// vTaskDelay(pdMS_TO_TICKS(100));
+
+    //因为修改呢freertos的主频。所以采样率被修改，LCD屏幕显示不全方波
+    // 采样率128kHz，1024点只能显示8ms波形。
+		HAL_GPIO_WritePin(Square_GPIO_Port, Square_Pin, GPIO_PIN_SET);
+    vTaskDelayUntil(&xPreviouWakeTime, pdMS_TO_TICKS(10));
+		HAL_GPIO_WritePin(Square_GPIO_Port, Square_Pin,GPIO_PIN_RESET);
+    //根据freertos主频修改，所以去这个变量地质
+    vTaskDelayUntil(&xPreviouWakeTime, pdMS_TO_TICKS(10));
+  }
 }
 /* USER CODE END 0 */
 
@@ -128,11 +137,11 @@ int main(void)
   BuzzerTask_Init();
   DMM_Init();
   Waveform_Capture_Init();
-
+  //Waveform_Capture_SetSamplingRate(25600);   // 对应 5ms/div
   xTaskCreate(vKey_Task   , "KEY"   , 128 , NULL, 3, NULL);
   xTaskCreate(vBuzzer_Task, "BUZZER", 128  , NULL, 1, NULL);
   xTaskCreate(vLCD_Task   , "LCD"   , 256 , NULL, 2, NULL);
-  xTaskCreate(vLED1_Task  , "LED1"  , 32  , NULL, 1, NULL);
+  xTaskCreate(vLED1_Task  , "LED1"  , 128  , NULL, 1, NULL);
   vTaskStartScheduler();
   /* USER CODE END 2 */
 
@@ -488,6 +497,9 @@ static void MX_GPIO_Init(void)
   HAL_GPIO_WritePin(GPIOC, LED3_Pin|LED1_Pin|Buzzer_Pin|LCD_Receive_Send_Pin, GPIO_PIN_RESET);
 
   /*Configure GPIO pin Output Level */
+  HAL_GPIO_WritePin(Square_GPIO_Port, Square_Pin, GPIO_PIN_RESET);
+
+  /*Configure GPIO pin Output Level */
   HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_SET);
 
   /*Configure GPIO pin Output Level */
@@ -513,6 +525,13 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING;
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   HAL_GPIO_Init(OSC_TriggerADC_GPIO_Port, &GPIO_InitStruct);
+
+  /*Configure GPIO pin : Square_Pin */
+  GPIO_InitStruct.Pin = Square_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
+  HAL_GPIO_Init(Square_GPIO_Port, &GPIO_InitStruct);
 
   /*Configure GPIO pins : Voltage_50V_Pin Voltage_10V_Pin Voltage_2V_Pin Resistor_10k__Pin */
   GPIO_InitStruct.Pin = Voltage_50V_Pin|Voltage_10V_Pin|Voltage_2V_Pin|Resistor_10k__Pin;

@@ -4,6 +4,8 @@
 #include "timers.h"
 #include "main.h"
 #include "dmm.h"
+#include <math.h>
+#include <stdint.h>
 
 
 extern EventGroupHandle_t xEventGroupForLCD;
@@ -102,4 +104,46 @@ static void vForceTriggerTimerCallBack(TimerHandle_t xTimer)
     HAL_NVIC_EnableIRQ(EXTI3_IRQn);         //恢复EXTI3中断
 
 
+}
+
+
+
+
+
+//采样率设置
+void Waveform_Capture_SetSamplingRate(uint32_t SamplingRate)
+{
+    if (SamplingRate > 500e3) SamplingRate = 500e3;
+
+    uint32_t PSC = 0;
+    uint32_t ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;//强制类型转换
+
+    while (ARR > (pow(2, 16) - 1)) //定时器最大ARR不能超过16位的这个数值
+    {
+        PSC ++;
+        ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;
+    }
+
+    HAL_TIM_Base_Stop(&htim3);
+
+    __HAL_TIM_SET_PRESCALER(&htim3, PSC);
+    __HAL_TIM_SET_AUTORELOAD(&htim3, ARR);
+
+    __HAL_TIM_SET_COUNTER(&htim3, 0);
+    htim3.Instance->EGR = TIM_EGR_UG;   // 立刻生成更新事件，让 PSC 马上生效
+
+    HAL_TIM_Base_Start(&htim3);
+
+}
+
+
+
+
+uint32_t Waveform_Capture_GetSamplingRate(void)
+{
+    uint32_t PSC = htim3.Instance->PSC;
+    uint32_t ARR = htim3.Instance->ARR;
+
+
+    return (uint32_t)roundf(72.0e6f / (PSC + 1)/(ARR + 1));
 }

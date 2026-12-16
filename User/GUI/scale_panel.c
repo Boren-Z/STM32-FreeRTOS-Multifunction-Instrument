@@ -3,7 +3,8 @@
 #include "event_groups.h"
 #include "lcd_task.h"
 #include "stdio.h"
-
+#include <stdint.h>
+#include "waveform_capture.h"
 
 extern EventGroupHandle_t xEventGroupForLCD;
 
@@ -130,6 +131,13 @@ void Scale_Panel_Adjust(int Direction)
         XScaleIndex = XScaleIndex + Direction;//索引案件切换
         if (XScaleIndex < 0) XScaleIndex = 0;
         if (XScaleIndex >= XScaleListLen) XScaleIndex = XScaleListLen-1;
+
+
+        //最优采样率计算
+        uint32_t Best_Sampling_Rate;
+        Best_Sampling_Rate = 1024.0f / (XScaleList[XScaleIndex]* 8);
+
+        Waveform_Capture_SetSamplingRate(Best_Sampling_Rate);
     }
 
     else //第二个
