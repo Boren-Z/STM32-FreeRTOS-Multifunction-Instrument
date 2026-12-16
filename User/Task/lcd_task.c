@@ -4,6 +4,11 @@
 #include "semphr.h"
 #include "lcd.h"
 #include "dmm_label.h"
+#include "pwr_label.h"
+
+
+
+
 static SemaphoreHandle_t xSemaphrForDMA;
 
 static void BacklightControl(uint8_t on);
@@ -55,6 +60,7 @@ void vLCD_Task(void *pvParameters)
 	for(;;)
 	{
 		DMMLabel_Repaint();
+		PWRLabel_Repaint();
 		vTaskDelay(pdMS_TO_TICKS(200));
 	}
 }

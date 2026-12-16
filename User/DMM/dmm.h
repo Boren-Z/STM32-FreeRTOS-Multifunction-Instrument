@@ -13,6 +13,8 @@ typedef struct {
     float Value; //测量值
 
     float Vdda; //供电电压
+
+    float Vpwr; //稳压电源当前电压
 } DMM_Data_t;
 
 void DMM_Init(void);

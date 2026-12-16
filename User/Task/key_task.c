@@ -4,13 +4,13 @@
 #include "FreeRTOS.h"
 #include "task.h"
 #include "key_task.h"
-#include "key.h"
-#include "Key1.h"
-#include "Key2.h"
-#include "Key3.h"
-#include "Key4.h"
-#include "Key_Up.h"
-#include "Key_Down.h"
+#include "Key.h"
+#include "key1.h"
+#include "key2.h"
+#include "key3.h"
+#include "key4.h"
+#include "key_up.h"
+#include "key_down.h"
 
 /**
  * @brief  应用按钮任务，该任务用于检测按键状态，并在按键被按下时通过UART发送提示信息。

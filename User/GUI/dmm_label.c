@@ -14,8 +14,8 @@ void DMMLabel_Repaint(void)
 	lcd_fill_rect(120, 15);     //宽高参数
     // 绘制数字万用表挡位
     const char *rangeNames[] = {
-        "DMM-50V:", "DMM-10V:", "DMM- 2V:",
-        "DMM-1kΩ:", "DMM-10kΩ:", "DMM-100kΩ:", "DMM-1MΩ:"};
+        "DMM-50V: ", "DMM-10V: ", "DMM- 2V: ",
+        "DMM-1kΩ: ", "DMM-10kΩ: ", "DMM-100kΩ: ", "DMM-1MΩ: "};
 	lcd_set_cursor(116, 226);
 	lcd_set_pen(0x000000);
 	lcd_print_string(rangeNames[data.Range]);
