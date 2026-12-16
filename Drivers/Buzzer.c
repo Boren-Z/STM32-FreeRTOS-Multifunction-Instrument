@@ -1,27 +1,21 @@
-#include "FreeRTOS.h"
-#include "main.h"
 #include "Buzzer.h"
-#include "semphr.h"
 
 
- void Buzzer_Init(BuzzerHandle_TypeDef* buzzerHandle)
- {
-    HAL_GPIO_WritePin(buzzerHandle->GPIO_Port,buzzerHandle->GPIO_Pin,GPIO_PIN_RESET);
- }
+/**
+ * @brief 驱动的作用只在于，这一类的硬件具体能做什么，初始化哪些引脚和端口？
+ */
 
-
-
-void BuzzerScan(BuzzerHandle_TypeDef* buzzerHandle)
+void Buzzer_Init(BuzzerHandle_TypeDef* BuzzerHandle)
 {
-    xSemaphoreTake(buzzerHandle->xBuzzerSemaphore, portMAX_DELAY);
-
-        for(int i=0; i< 5; i++)
-        {
-            HAL_GPIO_WritePin(buzzerHandle->GPIO_Port,buzzerHandle->GPIO_Pin,GPIO_PIN_SET);
-            vTaskDelay(pdMS_TO_TICKS(150)); // Beep for 1 second
-            HAL_GPIO_WritePin(buzzerHandle->GPIO_Port,buzzerHandle->GPIO_Pin,GPIO_PIN_RESET);
-            vTaskDelay(pdMS_TO_TICKS(150)); // Wait for 1 second
-        }
-        
+    Buzzer_Off(BuzzerHandle);
 }
 
+void Buzzer_On(BuzzerHandle_TypeDef* BuzzerHandle)
+{
+    HAL_GPIO_WritePin(BuzzerHandle->GPIO_Port, BuzzerHandle->GPIO_Pin, GPIO_PIN_SET);
+}
+
+void Buzzer_Off(BuzzerHandle_TypeDef* BuzzerHandle)
+{
+    HAL_GPIO_WritePin(BuzzerHandle->GPIO_Port, BuzzerHandle->GPIO_Pin, GPIO_PIN_RESET);
+}

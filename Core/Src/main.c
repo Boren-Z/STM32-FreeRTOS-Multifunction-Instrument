@@ -26,8 +26,6 @@
 #include "key_task.h"
 #include "buzzer_task.h"
 #include "lcd_task.h"
-#include "Buzzer.h"
-#include "Buzzer1.h"
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -111,14 +109,16 @@ int main(void)
   MX_DMA_Init();
   MX_USART1_UART_Init();
   MX_SPI1_Init();
-  /* USER CODE BEGIN 2 */
-  // Buzzer_Init();
-  LCDTask_Init();
 
-  xTaskCreate(vKey_Task, "KEY", 128, NULL, 3, NULL);
-  xTaskCreate(vBuzzer_Task, "BUZZER", 32, NULL, 1, NULL);
-  xTaskCreate(vLCD_Task, "LCD", 256, NULL, 2, NULL);
-  xTaskCreate(vLED1_Task, "LED1", 32, NULL, 1, NULL);
+
+  /* USER CODE BEGIN 2 */
+  LCDTask_Init();
+  BuzzerTask_Init();
+
+  xTaskCreate(vKey_Task   , "KEY"   , 128 , NULL, 3, NULL);
+  xTaskCreate(vBuzzer_Task, "BUZZER", 128  , NULL, 1, NULL);
+  xTaskCreate(vLCD_Task   , "LCD"   , 256 , NULL, 2, NULL);
+  xTaskCreate(vLED1_Task  , "LED1"  , 32  , NULL, 1, NULL);
   vTaskStartScheduler();
   /* USER CODE END 2 */
 

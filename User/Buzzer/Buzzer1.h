@@ -1,16 +1,13 @@
-#ifndef __BUZZER_H
-#define __BUZZER_H
-
-
+#ifndef __BUZZER1_H
+#define __BUZZER1_H
 
 
 
 void Buzzer1_Init(void);
 
+void Buzzer1_On(void);
 
-void Buzzer1_Scan(void);
-
-void Buzzer1_Trigger(void);
+void Buzzer1_Off(void);
 
 
 #endif
