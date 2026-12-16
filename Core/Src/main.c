@@ -23,6 +23,8 @@
 /* USER CODE BEGIN Includes */
 #include <string.h>
 #include "FreeRTOS.h"
+#include "projdefs.h"
+#include "stm32f1xx_hal_gpio.h"
 #include "task.h"
 #include "key_task.h"
 #include "buzzer_task.h"
@@ -66,7 +68,17 @@ static void MX_SPI1_Init(void);
 
 /* Private user code ---------------------------------------------------------*/
 /* USER CODE BEGIN 0 */
-
+void vLED1Task(void *pvParameters)
+{
+  for (; ; ) 
+  {
+    HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
+    vTaskDelay(pdMS_TO_TICKS(150));
+    HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
+    vTaskDelay(pdMS_TO_TICKS(150));
+  }
+  vTaskDelete(NULL);
+}
 /* USER CODE END 0 */
 
 /**
@@ -105,9 +117,13 @@ int main(void)
 
   LCDTask_Init();
 
+
   xTaskCreate(vKeyTask, "KEY", 128, NULL, 3, NULL);
   
-  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 2, NULL);
+  xTaskCreate(vBuzzer_Task, "Buzzer", 128, NULL, 1, NULL);
+
+
+  xTaskCreate(vLED1Task, "LED1", 32, NULL, 1, NULL);
 
   vTaskStartScheduler();
 

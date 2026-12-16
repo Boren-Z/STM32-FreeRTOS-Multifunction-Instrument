@@ -17,6 +17,12 @@ static void SendCmd(uint8_t Cmd);
 
 static void SendData(uint8_t *pData, uint16_t Size);
 
+// static void SetRowRange(uint16_t Start, uint16_t End);
+
+// static void SetColumnRange(uint16_t Start, uint16_t End);
+
+// static void ShowImage(const uint16_t pImage[], uint16_t Size);
+
 
 /**
  * @brief  LCD初始化，先点亮背光，之后复位等待唤醒
@@ -41,6 +47,36 @@ void LCDTask_Init(void)
     SendData(dataToSend, 1);
     // 开启屏幕显示
     SendCmd(0x29);
+
+    //设置行范围
+    SendCmd(0x2b);
+
+    dataToSend[0] = 0x00;
+    dataToSend[1] = 0x9b;
+    dataToSend[2] = 0x00;
+    dataToSend[3] = 0xa4;
+    SendData(dataToSend, 4);
+
+    //设置列范围
+    SendCmd(0x2a);
+
+    dataToSend[0] = 0x00;
+    dataToSend[1] = 0x73;
+    dataToSend[2] = 0x00;
+    dataToSend[3] = 0x7c;
+    SendData(dataToSend, 4);
+
+    // 图像显示命令
+    SendCmd(0x2c);
+    /**
+     * 在屏幕显示当中，填充图片的指令为0x2c，参数按照之前设置的RGB565格式（5+6+5=16位）。
+     * 但是需要注意，stm32是小端储存，ST7789VI是大端储存，需要将高八位和第八位倒置。
+     * 例如红色为 0b 1111 1000 0000 0000 = 0xF800,但是在写入的时候要倒置为00f8。
+     */
+    const uint16_t image[100] = {[0 ... 49] = 0x00f8, [50 ... 99] = 0xe007};//写入示例数据
+
+    SendData((uint8_t *)image, 200);
+
 }
 
 /**
@@ -106,4 +142,42 @@ static void SendData(uint8_t *pData, uint16_t Size)
     HAL_GPIO_WritePin(LCD_NSS_GPIO_Port, LCD_NSS_Pin, GPIO_PIN_SET);
 
 }
+
+/**
+ * @brief 在成功实现一个实验，比如显示图像之后，可以就地将初始化中涉及到具体配置的部分（指令+参数）封装为具体的函数以供使用
+ */
+
+/**
+ * @brief  显示行的范围，在LCD屏幕中设置行边界显示图像，自左至右哪里开始哪里结束
+ * @param  Start - 开始显示图像的行
+ * @param  End - 结束显示的行
+ * @retval None
+*/
+// static void SetRowRange(uint16_t Start, uint16_t End)
+// {
+
+// }
+
+/**
+ * @brief  显示列的范围，在LCD屏幕中设置列边界显示图像，自上至下哪里开始哪里结束（传输线在最底端）
+ * @param  Start - 开始显示图像的列
+ * @param  End - 结束显示的列
+ * @retval None
+*/
+// static void SetColumnRange(uint16_t Start, uint16_t End)
+// {
+
+// }
+
+
+/**
+ * @brief  显示图像，图像自左向右，自上而下填充色彩数据
+ * @param  pImage[] - 要显示的图像数据，按照RGB565为16位并且高八位第八位对调适应stm32小端储存
+ * @param  Size - 图像数据长度
+ * @retval None
+*/
+// static void ShowImage(const uint16_t pImage[], uint16_t Size)
+// {
+
+// }
 
