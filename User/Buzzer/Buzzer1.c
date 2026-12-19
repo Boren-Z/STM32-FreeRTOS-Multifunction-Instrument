@@ -4,6 +4,9 @@
 
 static BuzzerHandle_TypeDef buzzer1Handle;
 
+/**
+ * @brief  Buzzer instance based on the driver layer.
+ */
 void Buzzer1_Init(void)
 {
     buzzer1Handle.GPIO_Port = Buzzer_GPIO_Port;
@@ -20,3 +23,4 @@ void Buzzer1_Off(void)
 {
     Buzzer_Off(&buzzer1Handle);
 }
+

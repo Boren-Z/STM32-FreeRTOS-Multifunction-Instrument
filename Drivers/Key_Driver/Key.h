@@ -3,20 +3,22 @@
 #include "main.h"
 
 /**
- * @brief  按键句柄，作为一个实例的结构体，用于储存实例的配置和状态信息
- */
+  * @brief  Key handle: the struct of one instance, storing its configuration and state.
+  *         Managing the GPIO port and pin in a struct makes key configuration more
+  *         flexible and extensible.
+  */
 typedef struct
 {   
-    /*实例的配置部分*/
-    GPIO_TypeDef* GPIO_Port;    // 按钮对应的GPIO端口
-    uint16_t GPIO_Pin;          // 按钮对应的GPIO引脚号
+    /* Configuration */
+    GPIO_TypeDef* GPIO_Port;    // GPIO port
+    uint16_t GPIO_Pin;          // GPIO pin
 
-    /*实例的功能与动作*/
-    void (*KeyCallback)(void);  // 按钮按下时的回调函数
+    /* Function and action */
+    void (*KeyCallback)(void);
 
-    /*状态部分*/
-    GPIO_PinState previous;     // 前一个时刻按钮的状态
-    GPIO_PinState current;      // 当前时刻按钮的状态
+    /* State */
+    GPIO_PinState previous;
+    GPIO_PinState current;
 } KeyHandle_TypeDef;
 
 

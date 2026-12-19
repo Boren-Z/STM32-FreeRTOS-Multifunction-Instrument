@@ -15,13 +15,6 @@ typedef enum
     CURSOR_Y = 1
 } Scale_Curosr_Pos_t;//有无光标情况下
 
-// typedef enum
-// {
-//     NAME_X,
-//     NAME_Y,
-//     NAME_COUNT
-// } AxisName_t;//有无光标情况下
-
 static Scale_Curosr_Pos_t position = CURSOR_NONE;
 //缩放信息列表(time)
 static const float XScaleList[] = { 10.0e-6f,   20.0e-6f,   50.0e-6f,

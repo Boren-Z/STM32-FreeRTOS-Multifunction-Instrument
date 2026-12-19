@@ -26,20 +26,15 @@ void Key4_Scan(void)
 }
 
 /**
- * @brief  按键4的回调函数，当按键4被按下时调用。
- * @note   该函数通过UART发送提示信息，告知用户按键4被按下。
+ * @brief  KEY4 callback, called when KEY4 is released.
+ * @param  None
  * @retval None
  */
 static void Key4Callback(void)
 {
-// 	extern UART_HandleTypeDef huart1; // 声明外部UART句柄，用于发送数据
-// 	HAL_UART_Transmit(&huart1, (const uint8_t *)"KEY4 Clicked.\n", 
-// 	strlen("KEY4 Clicked.\n"), HAL_MAX_DELAY); // 通过UART发送提示信息，阻塞直到发送完成
-
     BuzzerTask_Trigger();
     Run_Type_Panel_Deselect();
     SignalGeneratorPanel_Select();
-
     Scale_Panel_Deselect();
     Vernier_Panel_Deselect();
 }

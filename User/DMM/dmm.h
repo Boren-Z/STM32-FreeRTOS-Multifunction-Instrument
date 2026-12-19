@@ -3,20 +3,24 @@
 
 #include <stdint.h>
 
+
+
+#define VREFINT     1.20f // Internal reference voltage
+
 typedef struct {
     /*
-     *   1 -- 50 V; 2 -- 10  V; 3 -- 2    V; 4 -- Resistor;
-     *   5 -- 1k Ω; 6 -- 10k Ω; 7 -- 100k Ω; 8 -- 1M Ω;
-    */
+     * 0 -- 50 V; 1 -- 10 V;  2 -- 2 V;
+     * 3 -- 1 kΩ; 4 -- 10 kΩ; 5 -- 100 kΩ; 6 -- 1 MΩ;
+     */
     uint8_t Range;
 
-    float Value; //测量值
+    float Value;    // Measured value
 
-    float Vdda; //供电电压
+    float Vdda;     // Supply voltage
 
-    float Vpwr; //稳压电源当前电压
+    float Vpwr;     
 
-    float Vtrigger;//触发电压
+    float Vtrigger; 
 } DMM_Data_t;
 
 void DMM_Init(void);
