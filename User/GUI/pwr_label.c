@@ -6,12 +6,12 @@ void PWRLabel_Repaint(void)
 {
 
 
-    // 绘制浅灰色背景
-	lcd_set_brush(CARD_BACKGROUND_COLOUR);            //浅灰
-    lcd_set_cursor(13, 215);            //启始坐标
-	lcd_fill_rect(90, 15);     //宽高参数
+    // Draw the light grey background
+	lcd_set_brush(CARD_BACKGROUND_COLOUR);            
+    lcd_set_cursor(13, 215);            // Start position
+	lcd_fill_rect(90, 15);     // Width and height
 
-    // 写入文字
+    // Write the text
 	lcd_set_cursor(20, 227);
 	lcd_set_pen(0x000000);
 	lcd_print_string("Pwr: ");

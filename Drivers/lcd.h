@@ -7,7 +7,7 @@
 #include "fp.h"
 #endif
 
-#define CARD_BACKGROUND_COLOUR	0xF2F2F2
+#define CARD_BACKGROUND_COLOUR	0xF2F2F2				//浅灰
 
 #define CARD_LABEL_COLOUR		0x1565C0
 

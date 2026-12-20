@@ -10,7 +10,7 @@
 void Scale_Label_Repaint(void)
 {
 
-    // 绘制背景
+    // Draw the background
 	lcd_set_brush(CARD_SCALE_BG_COLOUR);
     lcd_set_cursor(191, 6);
 	lcd_fill_rect(60, 25); 

@@ -95,34 +95,6 @@ void vLCD_Task(void *pvParameters)
 		}
 	}
 
-
-	/*旧设计:全部重绘*/
-	// #1. 绘制粉色背景
-	// lcd_set_cursor(260, 8);
-	// lcd_set_brush(0xff7bff);
-	// lcd_fill_rect(60, 15);
-	//
-	// // #2. 绘制run mode字符串
-	// lcd_set_cursor(262, 21);
-	// lcd_set_pen(0x000000);
-	// lcd_print_string("Run Mode");
-	//
-	// // #1. 绘制灰色背景
-	// lcd_set_cursor(260, 23);
-	// lcd_set_brush(0xcccccc);
-	// lcd_fill_rect(60, 35);
-	//
-	// // #2. 绘制run mode字符串
-	// lcd_set_cursor(262, 43);
-	// lcd_set_pen(0x000000);
-	// lcd_print_string("One-Shot");
-	//
-	// for(;;)
-	// {
-	// 	DMMLabel_Repaint();
-	// 	PWRLabel_Repaint();
-	// 	vTaskDelay(pdMS_TO_TICKS(200)); // 200ms 一次重新绘制
-	// }
 }
 
 //

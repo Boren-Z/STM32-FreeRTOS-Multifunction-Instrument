@@ -17,7 +17,7 @@ void Waveform_Panel_Repaint(void)
     WaveformParamInit.Trigger = DMM_GetData().Vtrigger;
     WaveformParamInit.Waveform = Waveform_Capture_GetWaveform();
     WaveformParamInit.WaveLength = Waveform_Capture_GetWaveformLength();
-    WaveformParamInit.SampleRate = Waveform_Capture_GetSamplingRate();//从128000改为计算的最优秀采样率
+    WaveformParamInit.SampleRate = Waveform_Capture_GetSamplingRate();// Changed from 128000 to the calculated optimal sampling rate
 
     lcd_draw_waveform(&WaveformParamInit);
 

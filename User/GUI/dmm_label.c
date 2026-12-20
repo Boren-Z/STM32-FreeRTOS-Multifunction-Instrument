@@ -5,14 +5,14 @@
 
 void DMMLabel_Repaint(void)
 {
-    // 获取DMM数据
-    DMM_Data_t data = DMM_GetData();
+    
+    DMM_Data_t data = DMM_GetData();// Get the DMM data
 
-    // 绘制浅灰色背景
-	lcd_set_brush(CARD_BACKGROUND_COLOUR);            //浅灰
-    lcd_set_cursor(117, 215);            //启始坐标
-	lcd_fill_rect(120, 15);     //宽高参数
-    // 绘制数字万用表挡位
+    // Draw the background
+	lcd_set_brush(CARD_BACKGROUND_COLOUR);         
+    lcd_set_cursor(117, 215);                       // Start position
+	lcd_fill_rect(120, 15);                // Width and height
+    // Draw the DMM range
     const char *rangeNames[] = {
         "DMM-50V: ", "DMM-10V: ", "DMM- 2V: ",
         "DMM-1kΩ: ", "DMM-10kΩ: ", "DMM-100kΩ: ", "DMM-1MΩ: "};
@@ -23,7 +23,7 @@ void DMMLabel_Repaint(void)
     const char *unitNames[] = { 
         "V", "V", "V", 
         "R", "R", "R", "R"};
-    // 绘制万用表具体数值，国际单位制打印浮点数
+    // Draw the DMM reading, printing the float with SI units
     lcd_print_float_si(data.Value, 5, unitNames[data.Range]);
 }
 
