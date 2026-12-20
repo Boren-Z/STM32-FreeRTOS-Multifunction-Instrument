@@ -13,11 +13,11 @@ extern EventGroupHandle_t xEventGroupForLCD;
 extern TIM_HandleTypeDef htim3;
 extern ADC_HandleTypeDef hadc1;
 
-static uint16_t rawData[1024];
+static uint16_t rawData[1024];      // Raw data
 
-static float waveform[1024];//换算之后的电压值，数据类型浮点
+static float waveform[1024];        // Converted voltage values
 
-TimerHandle_t xForceTriggerTimer;//生成强制触发软件定时器句柄
+TimerHandle_t xForceTriggerTimer;   // Handle of the force trigger software timer
 
 static void vForceTriggerTimerCallBack(TimerHandle_t xTimer);
  
@@ -28,26 +28,26 @@ void Waveform_Capture_Init(void)
                                         pdMS_TO_TICKS(100), 
                                         pdTRUE, 
                                         NULL, 
-                                        vForceTriggerTimerCallBack);
+                                        vForceTriggerTimerCallBack);  // Create the software timer
     xTimerStart(xForceTriggerTimer, portMAX_DELAY);
 }
 
-//外部中断触发之后先禁用然后ADC通过dma搬运数据
+// After the external interrupt fires, disable it, then the ADC data is transferred by DMA
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
     if (GPIO_Pin == OSC_TriggerADC_Pin) 
     {
-        HAL_NVIC_DisableIRQ(OSC_TriggerADC_EXTI_IRQn);
+        HAL_NVIC_DisableIRQ(OSC_TriggerADC_EXTI_IRQn);     // Disable the interrupt first to prevent another trigger during the capture
         HAL_ADC_Start_DMA(&hadc1, (uint32_t *)rawData, 1024);
 
 
         BaseType_t xHigherPriorityTaskWoken = pdFALSE;
-        xTimerResetFromISR(xForceTriggerTimer, &xHigherPriorityTaskWoken);//在当下exti3中断中复位软件定时器
+        xTimerResetFromISR(xForceTriggerTimer, &xHigherPriorityTaskWoken);// Reset the software timer from the current EXTI3 interrupt
         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
     }
 }
 
-//ADC完成采集之后的回调函数
+// Callback after the ADC finishes the capture
 void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 {
     if (hadc->Instance == ADC1) 
@@ -56,7 +56,6 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
 
         for (int i = 0; i<1024; i++) 
         {   
-
             waveform[i] = rawData[i]/ 4095.0f * Vdda * 2.0f - 2.5f;
         
         }
@@ -69,18 +68,17 @@ void HAL_ADC_ConvCpltCallback(ADC_HandleTypeDef *hadc)
         portYIELD_FROM_ISR(xHigherPriorityTaskWoken);
 
 
-        __HAL_GPIO_EXTI_CLEAR_FLAG(OSC_TriggerADC_Pin);         //清除旧的标志为
+        __HAL_GPIO_EXTI_CLEAR_FLAG(OSC_TriggerADC_Pin);         // Clear the old EXTI flag
 
-        HAL_NVIC_ClearPendingIRQ(OSC_TriggerADC_EXTI_IRQn);//清除EXTI3中断标志位
+        HAL_NVIC_ClearPendingIRQ(OSC_TriggerADC_EXTI_IRQn);// Clear the pending EXTI3 interrupt in the NVIC
 
-        HAL_NVIC_EnableIRQ(OSC_TriggerADC_EXTI_IRQn);      //曾经的隐秘bug，导致波形只触发一次
+        HAL_NVIC_EnableIRQ(OSC_TriggerADC_EXTI_IRQn);      // Restore the interrupt. Once a hidden bug that made the waveform trigger only once
     }
-           //中断恢复
 }
 
 
   
-float *Waveform_Capture_GetWaveform(void)//指针函数返回数组
+float *Waveform_Capture_GetWaveform(void)// Returns a pointer to the waveform array
 {
     return waveform;
 }
@@ -93,32 +91,29 @@ int Waveform_Capture_GetWaveformLength(void)
 
 static void vForceTriggerTimerCallBack(TimerHandle_t xTimer)
 {
-    HAL_NVIC_DisableIRQ(EXTI3_IRQn);//关闭exti3中断，放置代码执行期间被打断。
+    HAL_NVIC_DisableIRQ(EXTI3_IRQn);// Disable the EXTI3 interrupt to avoid being interrupted while this code runs
 
-    //清除旧有终端标志
+    // Clear the old interrupt flags
     __HAL_GPIO_EXTI_CLEAR_FLAG(GPIO_PIN_3);
     HAL_NVIC_ClearPendingIRQ(EXTI3_IRQn);
 
-    __HAL_GPIO_EXTI_GENERATE_SWIT(GPIO_PIN_3);   //使用软件方式产生exti中断
+    __HAL_GPIO_EXTI_GENERATE_SWIT(GPIO_PIN_3);   // Generate the EXTI interrupt by software
 
-    HAL_NVIC_EnableIRQ(EXTI3_IRQn);         //恢复EXTI3中断
+    HAL_NVIC_EnableIRQ(EXTI3_IRQn);         // Restore the EXTI3 interrupt
 
 
 }
 
 
-
-
-
-//采样率设置
+// Set the sampling rate
 void Waveform_Capture_SetSamplingRate(uint32_t SamplingRate)
 {
     if (SamplingRate > 500e3) SamplingRate = 500e3;
 
     uint32_t PSC = 0;
-    uint32_t ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;//强制类型转换
+    uint32_t ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;// Explicit type cast
 
-    while (ARR > (pow(2, 16) - 1)) //定时器最大ARR不能超过16位的这个数值
+    while (ARR > (pow(2, 16) - 1)) // Upper limit of ARR for the STM32 timer
     {
         PSC ++;
         ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;
@@ -130,7 +125,7 @@ void Waveform_Capture_SetSamplingRate(uint32_t SamplingRate)
     __HAL_TIM_SET_AUTORELOAD(&htim3, ARR);
 
     __HAL_TIM_SET_COUNTER(&htim3, 0);
-    htim3.Instance->EGR = TIM_EGR_UG;   // 立刻生成更新事件，让 PSC 马上生效
+    htim3.Instance->EGR = TIM_EGR_UG;   // Generate an update event immediately so that PSC takes effect at once
 
     HAL_TIM_Base_Start(&htim3);
 

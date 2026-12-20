@@ -6,7 +6,8 @@
 
 #define PI  3.141592653589793238462643383279
 
-static uint16_t waveform[1000];//每周期存储1000点
+static uint16_t waveform[1000];// Stores up to 1000 points per period
+
 extern TIM_HandleTypeDef htim5;
 extern DAC_HandleTypeDef hdac;
 
@@ -16,12 +17,11 @@ static void Waveform_Generator_Info_Prepare(int Shape, uint32_t NumofPoints);
 
 void Waveform_Generator_Reload(int Shape, float Freq)
 {
-    // 0 reload波形之前先关闭DAC模块
-    HAL_DAC_Stop_DMA(&hdac, DAC_CHANNEL_1);
+    
+    HAL_DAC_Stop_DMA(&hdac, DAC_CHANNEL_1);// Stop the DAC before reloading
 
 
-    // 1. 计算采样率与单个周期采样点数
-    uint32_t SamplingRate, NumofPoints = 1000;
+    uint32_t SamplingRate, NumofPoints = 1000;// Calculate the sampling rate and the number of points per period
 
     SamplingRate = Freq * 1000;
 
@@ -29,29 +29,26 @@ void Waveform_Generator_Reload(int Shape, float Freq)
     {
         SamplingRate = 500e3;
         NumofPoints = SamplingRate / Freq;
-    }
-    // 2. 将采样率设置到硬件
-    Waveform_Generator_SetDACSamplingRate(SamplingRate);
+    }// Clamp
+    Waveform_Generator_SetDACSamplingRate(SamplingRate);// Set the sampling rate
 
-    // 3. 准备波形数据
-    Waveform_Generator_Info_Prepare(Shape, NumofPoints);
+    
+    Waveform_Generator_Info_Prepare(Shape, NumofPoints);// Prepare the waveform data
 
-
-    // 4.完成填充之后打开
-    HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, (uint32_t *)waveform, NumofPoints, DAC_ALIGN_12B_R);
+    HAL_DAC_Start_DMA(&hdac, DAC_CHANNEL_1, (uint32_t *)waveform, NumofPoints, DAC_ALIGN_12B_R);// Start the DAC after the data is filled in
 }
 
-//与波形捕捉采样率一样
+// Same method as setting the waveform capture sampling rate
 static void Waveform_Generator_SetDACSamplingRate(uint32_t SamplingRate)
 {
     if (SamplingRate > 500e3) SamplingRate = 500e3;
 
     uint32_t PSC = 0;
-    uint32_t ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;//强制类型转换
+    uint32_t ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;// Explicit type cast
 
-    while (ARR > (pow(2, 16) - 1)) //定时器最大ARR不能超过16位的这个数值
+    while (ARR > (pow(2, 16) - 1)) // Maximum ARR of the timer
     {
-        PSC ++;
+        PSC ++;// If ARR exceeds the limit, increase PSC to bring it back
         ARR = (uint32_t)roundf(72.0e6f / SamplingRate / (PSC + 1)) - 1;
     }
 
@@ -61,7 +58,7 @@ static void Waveform_Generator_SetDACSamplingRate(uint32_t SamplingRate)
     __HAL_TIM_SET_AUTORELOAD(&htim5, ARR);
 
     __HAL_TIM_SET_COUNTER(&htim5, 0);
-    htim5.Instance->EGR = TIM_EGR_UG;   // 立刻生成更新事件，让 PSC 马上生效
+    htim5.Instance->EGR = TIM_EGR_UG;   // Generate an update event immediately so that PSC takes effect at once
 
     HAL_TIM_Base_Start(&htim5);
 
@@ -85,7 +82,7 @@ static void Waveform_Generator_Info_Prepare(int Shape, uint32_t NumofPoints)
             waveform[i] = (2.0f * sinf(2*PI*i/NumofPoints) / 2.0f+1.0f)/ Vdda * 4095.0f;
         }
     }
-    else if (Shape == 2) // TRI
+    else if (Shape == 2) // TRI (sawtooth)
     {
         for (int i = 0; i < NumofPoints; i++) 
         {
@@ -96,7 +93,7 @@ static void Waveform_Generator_Info_Prepare(int Shape, uint32_t NumofPoints)
     {
         for (int i = 0; i < NumofPoints; i++) 
         {
-            if (i<=NumofPoints /2 ) 
+            if (i<NumofPoints /2 ) 
             {
                 waveform[i] = (2.0f/2.0f+1.0f) / Vdda * 4095.0f;
             
