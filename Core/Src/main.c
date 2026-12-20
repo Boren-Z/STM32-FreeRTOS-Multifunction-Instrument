@@ -84,24 +84,12 @@ static void MX_TIM5_Init(void);
 /* USER CODE BEGIN 0 */
 static void vLED1_Task(void *pvParameters)
 { 
-  //同为旧设计
-  //TickType_t xPreviouWakeTime = xTaskGetTickCount();//上次苏醒时间
 	for(;;)
 	{
 		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_SET);
 		vTaskDelay(pdMS_TO_TICKS(100));
 		HAL_GPIO_WritePin(LED1_GPIO_Port, LED1_Pin, GPIO_PIN_RESET);
-		vTaskDelay(pdMS_TO_TICKS(100));//闪灯代表dac输出更新
-
-
-    //采样率测试的方波信号，电平跳变旧设计
-    //因为修改呢freertos的主频。所以采样率被修改，LCD屏幕显示不全方波
-    // 采样率128kHz，1024点只能显示8ms波形。
-		// HAL_GPIO_WritePin(Square_GPIO_Port, Square_Pin, GPIO_PIN_SET);
-    // vTaskDelayUntil(&xPreviouWakeTime, pdMS_TO_TICKS(10));
-		// HAL_GPIO_WritePin(Square_GPIO_Port, Square_Pin,GPIO_PIN_RESET);
-    // //根据freertos主频修改，所以去这个变量地质
-    // vTaskDelayUntil(&xPreviouWakeTime, pdMS_TO_TICKS(10));
+		vTaskDelay(pdMS_TO_TICKS(100));// Blink the LED to show that the system is running
 
 
 
@@ -152,7 +140,7 @@ int main(void)
   BuzzerTask_Init();
   DMM_Init();
   Waveform_Capture_Init();
-  //Waveform_Capture_SetSamplingRate(25600);   // 对应 5ms/div
+  
   xTaskCreate(vKey_Task   , "KEY"   , 128 , NULL, 3, NULL);
   xTaskCreate(vBuzzer_Task, "BUZZER", 128  , NULL, 1, NULL);
   xTaskCreate(vLCD_Task   , "LCD"   , 256 , NULL, 2, NULL);

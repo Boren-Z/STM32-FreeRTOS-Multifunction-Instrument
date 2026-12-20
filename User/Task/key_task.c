@@ -11,12 +11,12 @@
 #include "key4.h"
 #include "key_up.h"
 #include "key_down.h"
+
 /**
- * @brief  应用按钮任务，该任务用于检测按键状态，并在按键被按下时通过UART发送提示信息。
- * @param  pvParameters: 任务参数（未使用，如果需要传入参数，则以地址传入）
+ * @brief  Application key task. Checks the key states and performs an action when a key is released.
+ * @param  pvParameters: task parameter (unused; pass by address if a parameter is needed)
  * @retval None
  */
-
 void vKey_Task(void *pvParameters)
 {
 	Key1_Init();
@@ -38,7 +38,7 @@ void vKey_Task(void *pvParameters)
 		Key_Up_Scan();
 		Key_Down_Scan();
 
-		// 延时10毫秒，避免任务占用过多CPU资源，同时也起到按键消抖的作用
+		// Delay 10 ms to keep the task from using too much CPU time; this also debounces the keys
 		vTaskDelay(pdMS_TO_TICKS(10));							
 	}
 }
