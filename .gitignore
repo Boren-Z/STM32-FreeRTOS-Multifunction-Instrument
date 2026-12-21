@@ -3,3 +3,8 @@ mx.scratch
 .settings/
 .vscode/
 .clangd
+
+# Third-party LCD library (not my code)
+Drivers/lcd.a
+Drivers/lcd.h
+Drivers/lcd_tool.exe
