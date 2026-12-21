@@ -1,6 +1,6 @@
 # STM32F103 FreeRTOS Multifunction Instrument
 
-<img width="2048" height="1536" alt="WhatsApp Image 2026-12-21 at 18 09 07" src="https://github.com/user-attachments/assets/f8b2d7c3-4c9a-491e-9def-369c04a560f3" />
+<img width="2048" height="1536" alt="WhatsApp Image 2026-12-21 at 18 09 07" src="https://github.com/user-attachments/assets/e1ee23c6-e030-4ef0-b856-67c239e4b8e7" />
 
 A handheld bench instrument built on the STM32F103RCT6 with FreeRTOS and the STM32 HAL: a **digital multimeter**, an **adjustable DC power supply**, a **single-channel oscilloscope** and a **DAC signal generator**, all sharing one SPI LCD and six buttons.
 
@@ -54,8 +54,12 @@ The whole interface is laid out by hand on the SPI LCD as a set of independent w
 
 ### Digital Multimeter
 
-<!-- TODO: GIF -->
-
+<img width="2048" height="1536" alt="dmm" src="https://github.com/user-attachments/assets/086cbc0b-afbc-4e30-849a-2947d1bba5dd" />
+*10 kΩ*
+<img width="981" height="820" alt="220v" src="https://github.com/user-attachments/assets/c5bce625-6c17-405c-a89b-756219d6999f" />
+*220 Ω*
+<img width="1600" height="1060" alt="1 5V" src="https://github.com/user-attachments/assets/390ca5e5-b825-4384-984b-20657c4df341" />
+*1.5 V battery*
 Measures DC voltage (2 V / 10 V / 50 V) and resistance (1 kΩ / 10 kΩ / 100 kΩ / 1 MΩ). The range is selected in hardware. The MCU reads which range is active over GPIO and applies the matching divider formula, then displays the result.
 
 - **Fully hardware-triggered sampling.** TIM2 produces a TRGO every 100 ms, which starts an ADC1 *injected-group* conversion. Starting a conversion takes no CPU time; the result is processed in the injected-conversion-complete interrupt.
