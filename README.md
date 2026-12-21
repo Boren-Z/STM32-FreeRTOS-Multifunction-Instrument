@@ -60,6 +60,7 @@ The whole interface is laid out by hand on the SPI LCD as a set of independent w
 *220 Ω*
 <img width="1600" height="1060" alt="1 5V" src="https://github.com/user-attachments/assets/390ca5e5-b825-4384-984b-20657c4df341" />
 *1.5 V battery*
+
 Measures DC voltage (2 V / 10 V / 50 V) and resistance (1 kΩ / 10 kΩ / 100 kΩ / 1 MΩ). The range is selected in hardware. The MCU reads which range is active over GPIO and applies the matching divider formula, then displays the result.
 
 - **Fully hardware-triggered sampling.** TIM2 produces a TRGO every 100 ms, which starts an ADC1 *injected-group* conversion. Starting a conversion takes no CPU time; the result is processed in the injected-conversion-complete interrupt.
@@ -67,13 +68,13 @@ Measures DC voltage (2 V / 10 V / 50 V) and resistance (1 kΩ / 10 kΩ / 100 kΩ
 
 ### Adjustable Power Supply
 
-<!-- TODO: GIF -->
+<img width="480" height="268" alt="pwr_small" src="https://github.com/user-attachments/assets/0cf59f98-fd3a-47c3-9432-ce9aebba0ff3" />
 
 An adjustable DC output, 3 V – 18 V, able to power external loads. The output voltage is set with a hardware thumbwheel. The MCU samples the output through a 1:13 divider and shows the voltage live in the **PWR** label.
 
 ### Oscilloscope
 
-<!-- TODO: GIF -->
+
 
 Single-channel capture of 1024 samples. Time/div runs from 10 µs to 500 ms, V/div starts at 1 mV, and there are two X cursors and two Y cursors with on-screen readouts. The trigger level is set with a hardware thumbwheel; the MCU reads it and passes it to the waveform display.
 
@@ -82,8 +83,6 @@ Single-channel capture of 1024 samples. Time/div runs from 10 µs to 500 ms, V/d
 - **Optimal sampling rate.** Changing time/div recomputes the sampling rate so that the 1024 samples exactly span the 8 horizontal divisions on screen: `rate = 1024 / (8 × time/div)`, capped at 500 kSa/s. The rate is turned into TIM3 settings by searching for the smallest prescaler (PSC) whose auto-reload value (ARR) still fits in 16 bits. An update event is then forced so that the new PSC takes effect immediately.
 
 ### Signal Generator
-
-<!-- TODO: GIF -->
 
 Outputs sine, triangle or square waves (or OFF) at preset frequencies from 50 Hz to 50 kHz. Shape and frequency are selected in software from the **SIGNAL** panel.
 
