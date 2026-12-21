@@ -40,7 +40,7 @@ Other highlights, covered in detail in the feature sections below:
 
 ### LCD and UI
 
-<!-- TODO: GIF -->
+![Uploading lcd.gif…]()
 
 The whole interface is laid out by hand on the SPI LCD as a set of independent widgets. The waveform area sits on the left. The right-hand column holds four control panels: **RUN TYPE**, **SCALE**, **VERNIER** and **SIGNAL**. The cursor readouts and the current scale run across the top, and the **PWR** and **DMM** readings across the bottom. Each widget is drawn as a light-grey card with a blue title bar. The panel that has key focus, and the item being adjusted within it, are highlighted in purple.
 
