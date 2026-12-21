@@ -1,5 +1,7 @@
 # STM32F103 FreeRTOS Multifunction Instrument
 
+<img width="2048" height="1536" alt="WhatsApp Image 2026-12-21 at 18 09 07" src="https://github.com/user-attachments/assets/f8b2d7c3-4c9a-491e-9def-369c04a560f3" />
+
 A handheld bench instrument built on the STM32F103RCT6 with FreeRTOS and the STM32 HAL: a **digital multimeter**, an **adjustable DC power supply**, a **single-channel oscilloscope** and a **DAC signal generator**, all sharing one SPI LCD and six buttons.
 
 This is the third project in a series, and each one moved to a more structured execution model. The [Furuta inverted pendulum](https://github.com/Boren-Z/stm32-furuta-inverted-pendulum) ran its control loop inside a timer interrupt and polled everything else. The [STM32 self-balancing robot](https://github.com/Boren-Z/stm32-balance-car-ola) ran several jobs on a hand-written bare-metal foreground/background scheduler. This project is built on FreeRTOS.
@@ -40,7 +42,7 @@ Other highlights, covered in detail in the feature sections below:
 
 ### LCD and UI
 
-![Uploading lcd.gif…]()
+<img width="640" height="360" alt="lcd" src="https://github.com/user-attachments/assets/2a67247b-9201-4649-a04e-ac3a04c96e43" />
 
 The whole interface is laid out by hand on the SPI LCD as a set of independent widgets. The waveform area sits on the left. The right-hand column holds four control panels: **RUN TYPE**, **SCALE**, **VERNIER** and **SIGNAL**. The cursor readouts and the current scale run across the top, and the **PWR** and **DMM** readings across the bottom. Each widget is drawn as a light-grey card with a blue title bar. The panel that has key focus, and the item being adjusted within it, are highlighted in purple.
 
