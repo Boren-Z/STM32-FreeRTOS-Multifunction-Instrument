@@ -1,6 +1,6 @@
 # STM32F103 FreeRTOS Multifunction Instrument
 
-<img width="2048" height="1536" alt="WhatsApp Image 2026-12-21 at 18 09 07" src="https://github.com/user-attachments/assets/e1ee23c6-e030-4ef0-b856-67c239e4b8e7" />
+<img width="1860" height="1300" alt="WhatsApp Image 2026-12-21 at 18 49 46" src="https://github.com/user-attachments/assets/f3b7cfa4-2f91-4ff3-9f4c-7330f08dd561" />
 
 A handheld bench instrument built on the STM32F103RCT6 with FreeRTOS and the STM32 HAL: a **digital multimeter**, an **adjustable DC power supply**, a **single-channel oscilloscope** and a **DAC signal generator**, all sharing one SPI LCD and six buttons.
 
@@ -72,7 +72,33 @@ Measures DC voltage (2 V / 10 V / 50 V) and resistance (1 kΩ / 10 kΩ / 100 kΩ
 
 An adjustable DC output, 3 V – 18 V, able to power external loads. The output voltage is set with a hardware thumbwheel. The MCU samples the output through a 1:13 divider and shows the voltage live in the **PWR** label.
 
+### Signal Generator
+
+<img width="902" height="645" alt="WhatsApp Image 2026-12-21 at 18 09 07" src="https://github.com/user-attachments/assets/d38f5ed9-5c4d-470b-bec6-bc640f1a3342" />
+*Sinwave*
+
+<img width="1074" height="766" alt="Square" src="https://github.com/user-attachments/assets/a64881f2-32f8-4076-bf67-6da726eb716c" />
+*Square*
+
+<img width="952" height="697" alt="Saw" src="https://github.com/user-attachments/assets/de1db7b2-2d6f-4d66-8595-f5c4705dd49d" />
+*Saw*
+
+Outputs sine, triangle or square waves (or OFF) at preset frequencies from 50 Hz to 50 kHz. Shape and frequency are selected in software from the **SIGNAL** panel.
+
+- The DAC is driven by circular DMA, clocked by TIM5. Every time the shape or frequency changes, the waveform table is regenerated.
+- Each period normally uses 1000 points. Above 500 Hz that would exceed the 500 kSa/s limit, so the update rate is clamped and the point count per period is reduced instead. TIM5 uses the same PSC/ARR search as the oscilloscope.
+
+
 ### Oscilloscope
+
+<img width="1186" height="853" alt="5Khzsquare" src="https://github.com/user-attachments/assets/38558ea3-50aa-4e4b-b1fc-3127f93bf234" />
+*5 KHz Square*
+
+<img width="1154" height="847" alt="200microsec scalar" src="https://github.com/user-attachments/assets/3efd9df3-0fe9-4d58-8f8a-fbef8abf87e3" />
+*5 KHz Square with 200 microsecond scalarin X-Axis*
+
+<img width="1325" height="929" alt="500mv scalar" src="https://github.com/user-attachments/assets/f5fe980b-2113-4506-a495-2c639846a3aa" />
+*5 KHz Square with 500 mV scalar in Y-Axis*
 
 
 
@@ -81,13 +107,6 @@ Single-channel capture of 1024 samples. Time/div runs from 10 µs to 500 ms, V/d
 - **Hardware edge trigger.** A trigger edge on PA3 (EXTI3) starts ADC1 + DMA, clocked by TIM3, to capture one buffer. The EXTI line is disabled during the capture, so that further edges cannot restart the DMA. It is re-enabled in the conversion-complete callback, after both the EXTI and NVIC pending flags are cleared.
 - **Forced trigger with a software timer.** A pure edge trigger would freeze the screen whenever there is no periodic input. A 100 ms auto-reload FreeRTOS software timer generates a *software* EXTI3 event, so forced and real triggers go through the same capture path. Every real trigger calls `xTimerResetFromISR`, so the forced trigger only fires after 100 ms without an edge.
 - **Optimal sampling rate.** Changing time/div recomputes the sampling rate so that the 1024 samples exactly span the 8 horizontal divisions on screen: `rate = 1024 / (8 × time/div)`, capped at 500 kSa/s. The rate is turned into TIM3 settings by searching for the smallest prescaler (PSC) whose auto-reload value (ARR) still fits in 16 bits. An update event is then forced so that the new PSC takes effect immediately.
-
-### Signal Generator
-
-Outputs sine, triangle or square waves (or OFF) at preset frequencies from 50 Hz to 50 kHz. Shape and frequency are selected in software from the **SIGNAL** panel.
-
-- The DAC is driven by circular DMA, clocked by TIM5. Every time the shape or frequency changes, the waveform table is regenerated.
-- Each period normally uses 1000 points. Above 500 Hz that would exceed the 500 kSa/s limit, so the update rate is clamped and the point count per period is reduced instead. TIM5 uses the same PSC/ARR search as the oscilloscope.
 
 ---
 
