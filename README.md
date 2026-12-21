@@ -1,4 +1,3 @@
-[README.md](https://github.com/user-attachments/files/36656463/README.md)
 # STM32F103 FreeRTOS Multifunction Instrument
 
 A handheld bench instrument built on the STM32F103RCT6 with FreeRTOS and the STM32 HAL: a **digital multimeter**, an **adjustable DC power supply**, a **single-channel oscilloscope** and a **DAC signal generator**, all sharing one SPI LCD and six buttons.
